@@ -360,7 +360,9 @@ function categoryResourceSources(id,state=null){
  if(id==='receipt')for(const name of ['小票_白色双屏小厨师打印机_素材01.png','小票_浅米白纸张_素材01.png'])set.add('assets/'+name);
  if(id==='catch'){
   set.add(catchBrandLogo);
-  for(const item of materialManifest)if(item.file.startsWith('双人接食/')&&!catchRoles.some(role=>item.file.startsWith('双人接食/'+role+'-')))set.add('assets/'+item.file);
+  // 独立记账版固定使用新的钱袋／房子／出行场景，不预加载原版接食角色。
+  // 公开静态托管时可显著减少并发图片请求，避免 CDN 因瞬时请求过多断流。
+  if(!standaloneCatchMode)for(const item of materialManifest)if(item.file.startsWith('双人接食/')&&!catchRoles.some(role=>item.file.startsWith('双人接食/'+role+'-')))set.add('assets/'+item.file);
   const controls=data.controls||{};for(const src of catchRoleAssets([controls['catch-role-0']||$('#catch-role-0').value,controls['catch-role-1']||$('#catch-role-1').value]))set.add(src);
   if(data.catchGrowthBackground)set.add(data.catchGrowthBackground);
   for(const custom of data.catchCustomRoles||[])for(const src of [custom?.original,custom?.cutout])if(src)set.add(src);
