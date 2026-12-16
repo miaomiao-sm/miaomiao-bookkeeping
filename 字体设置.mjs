@@ -20,7 +20,17 @@ export function ensureWidgetFont(id=activeWidgetFont){
   const option=widgetFontOptions[fontId];
   for(let attempt=0;attempt<3;attempt++){
    try{
-    const face=new FontFace(option.family,`url("${fontAssetURL(option.file)}")`,{weight:option.weight});
+    let source=`url("${fontAssetURL(option.file)}")`;
+    if(typeof embeddedAssets==='undefined'&&globalThis.staticAssetBase){
+     const url=new URL(option.file,globalThis.staticAssetBase);if(attempt)url.searchParams.set('_retry',String(attempt));
+     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+     try{
+      const response=await fetch(url,{signal:controller.signal});
+      if(!response.ok)throw Error('字体下载失败');
+      source=await response.arrayBuffer();
+     }finally{clearTimeout(timeout);}
+    }
+    const face=new FontFace(option.family,source,{weight:option.weight});
     const loaded=await face.load();
     document.fonts.add(loaded);
     loadedWidgetFonts.add(fontId);

@@ -350,8 +350,7 @@ function loadImage(src,requestSrc=src){
     temporaryURL=URL.createObjectURL(await response.blob());imageSrc=temporaryURL;
    }finally{clearTimeout(fetchTimeout);}
   }
-  try{
-   return await new Promise((resolve,reject)=>{
+  return new Promise((resolve,reject)=>{
     const i=new Image();i.decoding='async';let settled=false;
     const finish=(error=null)=>{
      if(settled)return;settled=true;clearTimeout(timeout);i.onload=i.onerror=null;
@@ -360,8 +359,7 @@ function loadImage(src,requestSrc=src){
     };
     const timeout=setTimeout(()=>finish(Error('图片加载超时')),30000);
     i.onload=()=>finish();i.onerror=()=>finish(Error('图片加载失败'));i.src=imageSrc;
-   });
-  }finally{if(temporaryURL)URL.revokeObjectURL(temporaryURL);}
+  });
  })().finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
 }
 async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
