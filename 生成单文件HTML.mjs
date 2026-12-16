@@ -20,11 +20,13 @@ for(const file of files){
 const unpack=code=>code.replace(/^import\s+.*?;\s*$/gm,'').replace(/^export\s+/gm,'');
 let main=unpack(await read('工具.js'));
 main=main.replace('i.src=requestSrc;','i.src=embeddedAssets[src]||requestSrc;');
+main=main.replace('let imageSrc=requestSrc,temporaryURL=null;','let imageSrc=embeddedAssets[src]||requestSrc,temporaryURL=null;');
 main=main.replace('return images.get(src)?.src||src;','return images.get(src)?.src||embeddedAssets[src]||src;');
 main=main.replace('imageSrc:src=>images.get(src)?.src||src','imageSrc:src=>images.get(src)?.src||embeddedAssets[src]||src');
 main=main.replace('src="${d.avatar}"','src="${embeddedAssets[d.avatar]||d.avatar}"').replace('src="${f.img}"','src="${embeddedAssets[f.img]||f.img}"');
 main=main.replace("'url(assets/小赖字体_常规.woff2)'","'url('+embeddedAssets['assets/小赖字体_常规.woff2']+')'");
 main=main.replace("await fetch('素材清单.json').then(r=>r.json())",JSON.stringify(manifest));
+main=main.replace("await fetch(staticAssetURL('素材清单.json')).then(r=>r.json())",JSON.stringify(manifest));
 const sections=await Promise.all(['字体设置.mjs','离线资源.mjs','表情回复素材.mjs','评价气泡.mjs','全天评价.mjs','输入与堆叠.mjs','MP4导出.mjs','标准MP4封装.mjs','掉落动画.mjs','分段动画.mjs','双人回放.mjs','双人接食.mjs','小票打印.mjs','饮食审批.mjs','视频模式.js','本地草稿箱.mjs','抠图队列.mjs','组合布局.mjs','贴纸处理.mjs','苹果桌面.js','换算规则.mjs','轻量抠图.mjs','增强抠图.mjs'].map(async name=>unpack(await read(name)).replace("fetch('assets/手机抠图_U2Netp.onnx')","fetch(embeddedAssets['assets/手机抠图_U2Netp.onnx'])").replace("const cutoutAsset=path=>new URL(path,document.baseURI).href;","const cutoutAsset=path=>embeddedAssets[path]||'./'+path;")));
 let script=sections.join('\n')+'\nconst embeddedAssets=createEmbeddedAssetStore('+JSON.stringify(index)+');\nsetupEmbeddedVideo([{id:"embedded-video-encoder",ready:()=>typeof globalThis.HME?.createH264MP4Encoder==="function"},{id:"embedded-video-muxer",ready:()=>Boolean(globalThis.Mediabunny)}]);\n'+main;
 script='(async()=>{"use strict";\n'+script+'\n})();';new vm.Script(script);
@@ -32,10 +34,11 @@ if(/from\s+['"]\.\//.test(script)||/fetch\(['"]素材清单/.test(script))throw 
 let html=await read('index.html');html=html.replace('<link rel="stylesheet" href="样式.css">','<style>'+await read('样式.css')+'</style>');
 const logo=await fs.readFile(new URL('assets/喵喵记账_品牌Logo.png',import.meta.url));html=html.replace('src="assets/喵喵记账_品牌Logo.png"','src="data:image/png;base64,'+logo.toString('base64')+'"');
 const safeScript=code=>code.replace(/<\/script/gi,'<\\/script');
+const videoBlocks=[];
 for(const [file,id]of [['视频编码_H264MP4.js','embedded-video-encoder'],['视频封装_Mediabunny.js','embedded-video-muxer']]){
- const code=await read('assets/'+file);new vm.Script(code);html=html.replace('<script src="assets/'+file+'"></script>',()=>'<script type="application/octet-stream" data-embedded-video id="'+id+'">'+safeScript(code)+'</script>');
+ const code=await read('assets/'+file);new vm.Script(code);videoBlocks.push('<script type="application/octet-stream" data-embedded-video id="'+id+'">'+safeScript(code)+'</script>');html=html.replace('<script src="assets/'+file+'"></script>','');
 }
-html=html.replace('<script type="module" src="工具.js"></script>',()=>blocks.join('\n')+'\n<script>'+safeScript(script)+'</script>');
+html=html.replace('<script type="module" src="工具.js"></script>',()=>videoBlocks.join('\n')+'\n'+blocks.join('\n')+'\n<script>'+safeScript(script)+'</script>');
 for(const [name,prefix]of [
  ['视频编码_开源许可.txt',''],
  ['视频封装_MPL许可.txt','Bundled Mediabunny 1.66.2, MPL-2.0. Corresponding source: https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.2.tgz ; https://github.com/Vanilagy/mediabunny . Compiled package body unchanged, browser CommonJS wrapper in this HTML. '],
@@ -46,5 +49,5 @@ html=html.replace('</body>','<!-- Bundled font: Xiaolai Regular, complete-glyph 
 html=html.replace('</body>','<!-- Bundled optional font: Youai Rounded CN Extended Bold, user-supplied TTF. -->\n</body>');
 const target=process.argv[2]?pathToFileURL(resolve(process.argv[2])):new URL('../双人记账_一个时间真实顺序_单独使用.html',import.meta.url);await fs.writeFile(target,html,'utf8');
 const report={file:target.pathname,bytes:Buffer.byteLength(html),embeddedAssets:files.length,uniqueAssets:unique.size,rawBytes,uniqueBytes,deduplicatedBytes:rawBytes-uniqueBytes,storage:'inert data blocks; decode on first use; shared Blob URLs',external:'全部素材、字体、编码器和抠图模型内置，无需联网',checks};
-await fs.writeFile(new URL('./离线打包校验.json',import.meta.url),JSON.stringify(report,null,2));
+await fs.writeFile(new URL('./离线打包校验.json',target),JSON.stringify(report,null,2));
 console.log(JSON.stringify({...report,checks:undefined}));
