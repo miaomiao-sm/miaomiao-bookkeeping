@@ -354,7 +354,7 @@ function loadImage(src,requestSrc=src){
    }finally{clearTimeout(fetchTimeout);}
   }
   return new Promise((resolve,reject)=>{
-    const i=new Image();i.decoding='async';let settled=false;
+    const i=new Image();i.decoding='async';if(/^https?:/i.test(imageSrc)&&new URL(imageSrc).origin!==location.origin)i.crossOrigin='anonymous';let settled=false;
     const finish=(error=null)=>{
      if(settled)return;settled=true;clearTimeout(timeout);i.onload=i.onerror=null;
      if(error){i.src='data:,';reject(error);return;}
