@@ -42,5 +42,6 @@ export function setWidgetFont(id='xiaolai'){
 }
 export async function loadWidgetFonts(){
  setWidgetFont(activeWidgetFont);
- return ensureWidgetFont(activeWidgetFont);
+ void ensureWidgetFont(activeWidgetFont);
+ return true;
 }

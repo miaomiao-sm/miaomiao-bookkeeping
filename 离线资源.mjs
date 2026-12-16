@@ -89,3 +89,45 @@ export function setupEmbeddedVideo(descriptors){
  globalThis.ensureBundledVideo=load;
  return load;
 }
+
+function externalVideoScript(entry,attempt){
+ return new Promise((resolve,reject)=>{
+  if(entry.ready()){resolve();return;}
+  const script=document.createElement('script'),url=new URL(entry.src,document.baseURI);
+  if(attempt)url.searchParams.set('retry',String(attempt));
+  script.type='text/javascript';script.async=false;script.src=url.href;
+  let settled=false;
+  const finish=error=>{
+   if(settled)return;
+   settled=true;clearTimeout(timeout);script.onload=script.onerror=null;script.remove();
+   if(error)reject(error);else resolve();
+  };
+  const timeout=setTimeout(()=>finish(Error('视频组件加载超时')),60000);
+  script.onload=()=>finish(entry.ready()?null:Error('视频组件未就绪'));
+  script.onerror=()=>finish(Error('视频组件下载失败'));
+  (document.head||document.body||document.documentElement).appendChild(script);
+ });
+}
+
+export function setupExternalVideo(descriptors){
+ if(typeof globalThis.ensureBundledVideo==='function')return globalThis.ensureBundledVideo;
+ if(!Array.isArray(descriptors)||descriptors.some(entry=>!entry||typeof entry.src!=='string'||!entry.src||typeof entry.ready!=='function'))throw new TypeError('在线视频组件索引无效');
+ const entries=[...descriptors];let pending=null;
+ const load=()=>{
+  if(pending)return pending;
+  pending=(async()=>{
+   for(const entry of entries){
+    if(entry.ready())continue;
+    let failure=null;
+    for(let attempt=0;attempt<3&&!entry.ready();attempt++){
+     try{await externalVideoScript(entry,attempt);}
+     catch(error){failure=error;if(attempt<2)await new Promise(resolve=>setTimeout(resolve,300*2**attempt));}
+    }
+    if(!entry.ready())throw Object.assign(Error('视频组件加载失败，请检查网络后重试'),{cause:failure});
+   }
+  })().catch(error=>{pending=null;throw error;});
+  return pending;
+ };
+ globalThis.ensureBundledVideo=load;
+ return load;
+}

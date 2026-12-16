@@ -16,6 +16,8 @@ import {reference,dockIcons,desktopBackground,desktopChrome} from './苹果桌�
 import {foods,fromQuantity,quantityDisplay,iconCount} from './换算规则.mjs';
 import {APPROVAL_WIDTH,APPROVAL_HEIGHT,approvalAssetSources,setupApprovalTool,validateApprovalDraft} from './饮食审批.mjs';
 import {ensureWidgetFont,loadWidgetFonts,setWidgetFont,widgetFontId,widgetFontIds,widgetFontLabel,widgetFontStack} from './字体设置.mjs';
+import {setupExternalVideo} from './离线资源.mjs';
+setupExternalVideo([{src:'assets/视频编码_H264MP4.js',ready:()=>typeof globalThis.HME?.createH264MP4Encoder==='function'},{src:'assets/视频封装_Mediabunny.js',ready:()=>Boolean(globalThis.Mediabunny)}]);
 const $=s=>document.querySelector(s), canvas=$('#phone'), ctx=canvas.getContext('2d');
 const standaloneCatchMode=document.body.dataset.standaloneCatch==='true';
 const clockField=$('#clock').closest('label'),clockHome=document.createComment('clock-home');clockField.before(clockHome);
