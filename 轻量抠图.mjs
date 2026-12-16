@@ -38,7 +38,7 @@ export function createLightCutoutEngine(){
     for(let p=0;p<output.width*output.height;p++)pixels.data[p*4+3]=alpha[p*4];c.putImageData(pixels,0,0);
    }finally{tensor.dispose?.();if(predictions)for(const value of Object.values(predictions))value.dispose?.();input.width=input.height=0;}
    report('正在生成透明贴纸…');const result=await new Promise(resolve=>output.toBlob(resolve,'image/png'));if(!result)throw Error('透明图片生成失败，请重试');return result;
-  }finally{image?.removeAttribute('src');if(output)output.width=output.height=0;URL.revokeObjectURL(url);}
+  }finally{if(image){image.onload=image.onerror=null;image.removeAttribute('src');image.src='data:,';}if(output)output.width=output.height=0;URL.revokeObjectURL(url);}
  };
  remove.dispose=async()=>{const pending=ready;ready=null;if(!pending)return;try{const loaded=await pending;await loaded.session.release?.();}catch{}};
  return remove;
