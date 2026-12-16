@@ -5,7 +5,7 @@ const widgetFontOptions={
 let activeWidgetFont='xiaolai';
 const loadedWidgetFonts=new Set();
 const loadingWidgetFonts=new Map();
-const fontAssetURL=src=>typeof embeddedAssets==='undefined'?src:(embeddedAssets[src]||src);
+const fontAssetURL=src=>typeof embeddedAssets!=='undefined'?(embeddedAssets[src]||src):(globalThis.staticAssetBase?new URL(src,globalThis.staticAssetBase).href:src);
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 export const widgetFontIds=Object.keys(widgetFontOptions);
 export const widgetFontLabel=id=>widgetFontOptions[id]?.label||widgetFontOptions.xiaolai.label;

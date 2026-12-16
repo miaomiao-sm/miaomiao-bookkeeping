@@ -19,6 +19,8 @@ import {ensureWidgetFont,loadWidgetFonts,setWidgetFont,widgetFontId,widgetFontId
 import {setupExternalVideo} from './离线资源.mjs';
 setupExternalVideo([{src:'assets/视频编码_H264MP4.js',ready:()=>typeof globalThis.HME?.createH264MP4Encoder==='function'},{src:'assets/视频封装_Mediabunny.js',ready:()=>Boolean(globalThis.Mediabunny)}]);
 const $=s=>document.querySelector(s), canvas=$('#phone'), ctx=canvas.getContext('2d');
+const staticAssetURL=src=>globalThis.staticAssetBase&&typeof src==='string'&&!/^(?:blob:|data:|https?:)/.test(src)?new URL(src,globalThis.staticAssetBase).href:src;
+const brandmark=$('.brandmark');if(brandmark)brandmark.src=staticAssetURL(brandmark.getAttribute('src'));
 const standaloneCatchMode=document.body.dataset.standaloneCatch==='true';
 const clockField=$('#clock').closest('label'),clockHome=document.createComment('clock-home');clockField.before(clockHome);
 const images=new Map(),imageLoads=new Map();let materialManifest=[],knownMaterialAssets=new Set();let template='meal',wallpaper=null,catchGrowthBackground=null,ready=false,busy=0,drag=null,layout='meal',selectedId='meal-0';
@@ -356,9 +358,9 @@ async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
    const src=queue[cursor++];let lastError=null;
    for(let attempt=0;attempt<=retries;attempt++){
     try{
-     let requestSrc=src;
+     let requestSrc=staticAssetURL(src);
      if(attempt&&/^(?:https?:)?\/\//.test(new URL(src,document.baseURI).href)&&!src.startsWith('blob:')&&!src.startsWith('data:')){
-      const retryURL=new URL(src,document.baseURI);retryURL.searchParams.set('_retry',String(attempt));requestSrc=retryURL.href;
+      const retryURL=new URL(requestSrc,document.baseURI);retryURL.searchParams.set('_retry',String(attempt));requestSrc=retryURL.href;
      }
      await loadImage(src,requestSrc);lastError=null;break;
     }
@@ -1590,7 +1592,7 @@ videoModes=setupVideoModes({decoratePlan:(plan,events)=>extendReplyPlan(plan,rep
 });
 updateSaveState();
 try{
- materialManifest=await fetch('素材清单.json').then(r=>r.json());knownMaterialAssets=new Set([...materialManifest.map(item=>'assets/'+item.file),...dockIcons]);
+ materialManifest=await fetch(staticAssetURL('素材清单.json')).then(r=>r.json());knownMaterialAssets=new Set([...materialManifest.map(item=>'assets/'+item.file),...dockIcons]);
  await Promise.all([loadWidgetFonts(),ensureCategoryResources(standaloneCatchMode?'catch':'meal')]);
  if(standaloneCatchMode){
   category='catch';$('#replay-time-scope').value='single';
