@@ -338,6 +338,23 @@ function loadImage(src){
  if(imageLoads.has(src))return imageLoads.get(src);
  const promise=new Promise((resolve,reject)=>{const i=new Image();i.decoding='async';i.onload=()=>{images.set(src,i);resolve(i)};i.onerror=()=>reject(Error('图片加载失败'));i.src=src;}).finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
 }
+async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
+ const queue=[...new Set(sources.filter(Boolean))];let cursor=0;
+ const worker=async()=>{
+  while(cursor<queue.length){
+   const src=queue[cursor++];let lastError=null;
+   for(let attempt=0;attempt<=retries;attempt++){
+    try{await loadImage(src);lastError=null;break;}
+    catch(error){
+     lastError=error;
+     if(attempt<retries)await new Promise(resolve=>setTimeout(resolve,250*2**attempt));
+    }
+   }
+   if(lastError)throw lastError;
+  }
+ };
+ await Promise.all(Array.from({length:Math.min(concurrency,queue.length)},worker));
+}
 function categoryResourceSources(id,state=null){
  const data=state||{people,mealData,tables,replies:replyState,video:videoModes?.captureDraft(),approval:approvalTool?.captureDraft(),controls:catchSettingsControls(),catchGrowthBackground,catchCustomRoles};
  const set=new Set([asset('1:1326','imgIOs'),asset('1:1303','img'),...dockIcons,...replyReactions.filter(item=>['heart','like','top'].includes(item.id)).map(item=>item.file)]);
@@ -388,7 +405,7 @@ function ensureCatchAppearanceControls(){
 }
 ensureCatchAppearanceControls();
 function catchSettingsControls(){return {'catch-role-0':$('#catch-role-0').value,'catch-role-1':$('#catch-role-1').value,'catch-chronological-style':catchChronologicalStyle(),'catch-growth-red-face':$('#catch-growth-red-face').checked,'catch-growth-brand':$('#catch-growth-brand').checked,'catch-growth-brand-outline':$('#catch-growth-brand-outline').checked,'catch-pig-vs-color':$('#catch-pig-vs-color').value,'catch-pig-kcal-color':$('#catch-pig-kcal-color').value,'catch-growth-box-style':$('#catch-growth-box-style').value,'catch-growth-left-color':$('#catch-growth-left-color').value,'catch-growth-right-color':$('#catch-growth-right-color').value,'catch-summary-style':$('#catch-summary-style').value,'catch-summary-start-color':$('#catch-summary-start-color').value,'catch-summary-end-color':$('#catch-summary-end-color').value,'catch-summary-border-color':$('#catch-summary-border-color').value,'catch-stage-label-visible':$('#catch-stage-label-visible').checked,'catch-stage-label-background':$('#catch-stage-label-background').checked,'catch-stage-label-text-color':$('#catch-stage-label-text-color').value,'catch-stage-label-background-color':$('#catch-stage-label-background-color').value};}
-async function ensureCategoryResources(id,state=null){await Promise.all(categoryResourceSources(id,state).map(loadImage));}
+async function ensureCategoryResources(id,state=null){await loadImagesStable(categoryResourceSources(id,state));}
 
 function draw(c,src,x,y,w,h){const i=images.get(src);if(i)c.drawImage(i,x,y,w,h);}
 function contain(c,src,x,y,w,h){const i=images.get(src);if(!i)return;const s=Math.min(w/i.width,h/i.height);c.drawImage(i,x+(w-i.width*s)/2,y+(h-i.height*s)/2,i.width*s,i.height*s);return {x:x+(w-i.width*s)/2,y:y+(h-i.height*s)/2,width:i.width*s,height:i.height*s};}
@@ -657,7 +674,7 @@ function trimCatchImages(sources){
 async function ensureCatchImages(){
  const revision=++catchImageRevision,sources=catchRoleAssets(catchSettings().roles);busy++;catchAssetError='';updateSaveState();
  try{
-  await Promise.all(sources.map(loadImage));
+  await loadImagesStable(sources);
   if(revision===catchImageRevision){
    trimCatchImages(sources);
    render();
