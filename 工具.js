@@ -340,16 +340,29 @@ function syncImageSyncControls(){
 function loadImage(src,requestSrc=src){
  if(images.has(src))return Promise.resolve(images.get(src));
  if(imageLoads.has(src))return imageLoads.get(src);
- const promise=new Promise((resolve,reject)=>{
-  const i=new Image();i.decoding='async';let settled=false;
-  const finish=(error=null)=>{
-   if(settled)return;settled=true;clearTimeout(timeout);i.onload=i.onerror=null;
-   if(error){i.src='data:,';reject(error);return;}
-   images.set(src,i);resolve(i);
-  };
-  const timeout=setTimeout(()=>finish(Error('图片加载超时')),30000);
-  i.onload=()=>finish();i.onerror=()=>finish(Error('图片加载失败'));i.src=requestSrc;
- }).finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
+ const promise=(async()=>{
+  let imageSrc=requestSrc,temporaryURL=null;
+  if(globalThis.staticAssetBase&&/\.svg(?:$|[?#])/i.test(requestSrc)){
+   const controller=new AbortController(),fetchTimeout=setTimeout(()=>controller.abort(),20000);
+   try{
+    const response=await fetch(requestSrc,{signal:controller.signal});
+    if(!response.ok)throw Error('SVG 图片下载失败');
+    temporaryURL=URL.createObjectURL(await response.blob());imageSrc=temporaryURL;
+   }finally{clearTimeout(fetchTimeout);}
+  }
+  try{
+   return await new Promise((resolve,reject)=>{
+    const i=new Image();i.decoding='async';let settled=false;
+    const finish=(error=null)=>{
+     if(settled)return;settled=true;clearTimeout(timeout);i.onload=i.onerror=null;
+     if(error){i.src='data:,';reject(error);return;}
+     images.set(src,i);resolve(i);
+    };
+    const timeout=setTimeout(()=>finish(Error('图片加载超时')),30000);
+    i.onload=()=>finish();i.onerror=()=>finish(Error('图片加载失败'));i.src=imageSrc;
+   });
+  }finally{if(temporaryURL)URL.revokeObjectURL(temporaryURL);}
+ })().finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
 }
 async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
  const queue=[...new Set(sources.filter(Boolean))];let cursor=0;
