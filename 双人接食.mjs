@@ -517,11 +517,11 @@ function drawHanddrawnRoundRect(c,x,y,width,height,radius,color,lineWidth=5){
  c.restore();
 }
 function drawBookkeepingMeal(c,ui,meal,cx,cy,maxWidth,{scale=1,alpha=1,rotation=0}={}){
- const baseWidth=Math.max(46,Math.min(116,maxWidth)),width=baseWidth*scale;
- const imageSize=Math.max(31,Math.min(58,baseWidth*.53))*scale;
- const nameSize=Math.max(8.5,Math.min(11,baseWidth*.105))*scale;
- const amountSize=Math.max(8,Math.min(10,baseWidth*.095))*scale;
- const labelGap=3*scale,lineGap=2*scale,height=imageSize+nameSize+amountSize+labelGap+lineGap;
+ const baseWidth=Math.max(62,Math.min(126,maxWidth)),width=baseWidth*scale;
+ const imageSize=Math.max(48,Math.min(72,baseWidth*.62))*scale;
+ const nameSize=Math.max(12,Math.min(14,baseWidth*.12))*scale;
+ const amountSize=Math.max(12,Math.min(14,baseWidth*.115))*scale;
+ const labelGap=5*scale,lineGap=4*scale,height=imageSize+nameSize+amountSize+labelGap+lineGap;
  c.save();c.globalAlpha=alpha;c.translate(cx,cy);c.rotate(rotation);
  const top=-height/2;
  c.save();c.shadowColor='rgba(36,39,42,.18)';c.shadowBlur=5*scale;c.shadowOffsetY=2*scale;
@@ -534,18 +534,21 @@ function drawBookkeepingMeal(c,ui,meal,cx,cy,maxWidth,{scale=1,alpha=1,rotation=
 }
 function drawBookkeepingStack(c,ui,scene,side,left,right,assetBox,entry){
  const rows=scene.laneMeals?.[side]||[],lane=scene.lanes?.[side]||{index:0,consumed:false},settled=Math.max(0,Math.min(rows.length,scene.counts?.[side]||0));
- const stackTop=112,stackBottom=assetBox?Math.max(258,assetBox.y-10):320;
- const spacing=Math.max(65,Math.min(80,58+(right-left)*.13)),itemWidth=Math.max(46,right-left-20),center=(left+right)/2;
- const active=entry&&!(lane.consumed||entry.consumeProgress>=1),shift=active?(1-(1-entry.progress)**3)*spacing:0;
+ const stackTop=105,stackBottom=assetBox?Math.max(274,assetBox.y-10):332;
+ const itemWidth=Math.max(62,right-left-22),center=(left+right)/2;
+ const sampleHeight=Math.max(96,Math.min(109,Math.min(126,itemWidth)*.62+37)),spacing=sampleHeight+12;
+ const firstCenter=stackBottom-sampleHeight/2;
+ const active=entry&&!(lane.consumed||entry.consumeProgress>=1);
+ const p=active?Math.max(0,Math.min(1,entry.progress)):0,ease=1-(1-p)**3,shift=active?ease*spacing:0;
  for(let offset=0;offset<settled;offset++){
-  const meal=rows[settled-1-offset],cy=stackBottom-spacing*(offset+.5)-shift;
-  if(cy<stackTop+42)continue;
+  const meal=rows[settled-1-offset],cy=firstCenter-spacing*offset-shift;
+  if(cy+sampleHeight/2<stackTop)continue;
   drawBookkeepingMeal(c,ui,meal,center,cy,itemWidth);
  }
  if(!active||!assetBox)return;
- const p=Math.max(0,Math.min(1,entry.progress)),ease=1-(1-p)**3,endY=stackBottom-spacing*.5,startY=assetBox.y+assetBox.height*.18;
- const x=center,y=startY+(endY-startY)*ease-Math.sin(p*Math.PI)*18;
- const overshoot=Math.sin(Math.min(1,p/.78)*Math.PI),scale=.3+.7*ease+.08*overshoot,alpha=Math.min(1,p*8);
+ const endY=firstCenter,startY=assetBox.y+assetBox.height*.2;
+ const x=center,y=startY+(endY-startY)*ease;
+ const scale=.5+.5*ease,alpha=Math.min(1,p*7);
  drawBookkeepingMeal(c,ui,entry.meal,x,y,itemWidth,{scale,alpha});
 }
 function drawBookkeepingStatsPanel(c,settings){
@@ -573,17 +576,17 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
  drawBookkeepingStatsPanel(c,settings);
  const accent=settings.kcalColor||'#f26b16';
  ui.avatar(c,people[0].avatar,20,18,48);ui.avatar(c,people[1].avatar,292,18,48);
- ui.fitText(c,people[0].name,78,18,76,11,'#171717','left',true);ui.fitText(c,people[1].name,282,18,76,11,'#171717','right',true);
- ui.fitText(c,`¥${Math.round(scene.totals[0]||0)}`,78,38,90,21,accent,'left',true);ui.fitText(c,`¥${Math.round(scene.totals[1]||0)}`,282,38,90,21,accent,'right',true);
- ui.fitText(c,'VS',180,32,42,22,settings.vsColor||'#f26b16','center',true);
+ ui.fitText(c,people[0].name,78,16,88,14,'#171717','left',true);ui.fitText(c,people[1].name,282,16,88,14,'#171717','right',true);
+ ui.fitText(c,`¥${Math.round(scene.totals[0]||0)}`,78,37,96,24,accent,'left',true);ui.fitText(c,`¥${Math.round(scene.totals[1]||0)}`,282,37,96,24,accent,'right',true);
+ ui.fitText(c,'VS',180,30,44,24,settings.vsColor||'#f26b16','center',true);
  for(let side=0;side<2;side++){
-  const goal=Math.max(0,Number(people[side]?.goal)||0),total=Math.max(0,Number(scene.totals?.[side])||0),trackX=side?199:78,trackWidth=83,align=side?'right':'left',labelX=side?282:78;
+   const goal=Math.max(0,Number(people[side]?.goal)||0),total=Math.max(0,Number(scene.totals?.[side])||0),trackX=side?190:78,trackWidth=92,align=side?'right':'left',labelX=side?282:78;
   const percent=goal>0?Math.round(total/goal*100):0;
   const overBudget=goal>0&&total>goal,budgetColor=overBudget?'#e60012':(side?'#f2bd32':'#55bde8');
-  ui.fitText(c,`预算 ¥${Math.round(goal)} · ${percent}%`,labelX,64,trackWidth,8.5,overBudget?'#d60000':'#6f7479',align,true);
-  ui.round(c,trackX,79,trackWidth,6,3,overBudget?'rgba(230,0,18,.18)':'rgba(122,135,143,.18)');
+   ui.fitText(c,`预算 ¥${Math.round(goal)} · ${percent}%`,labelX,65,trackWidth,10.5,overBudget?'#d60000':'#5f656a',align,true);
+   ui.round(c,trackX,81,trackWidth,7,3.5,overBudget?'rgba(230,0,18,.18)':'rgba(122,135,143,.18)');
   const progress=goal>0?Math.min(1,total/goal):0;
-  if(progress>0)ui.round(c,side?trackX+trackWidth-trackWidth*progress:trackX,79,trackWidth*progress,6,Math.min(3,trackWidth*progress/2),budgetColor);
+   if(progress>0)ui.round(c,side?trackX+trackWidth-trackWidth*progress:trackX,81,trackWidth*progress,7,Math.min(3.5,trackWidth*progress/2),budgetColor);
  }
  for(let side=0;side<2;side++){
   const [left,right]=laneEdges[side];drawBookkeepingLane(c,ui,side,left,right,bodyTop,bottom,settings);
@@ -593,7 +596,7 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
  for(let side=0;side<2;side++){
    const [left,right]=laneEdges[side],role=settings.roles[side]||'钱袋',stageIndex=normalizeAssetStage(scene.assetStages?.[side]??0),transition=long?null:scene.assetStageTransitions?.[side],stage=bookkeepingStage(role,transition?.to??stageIndex),entry=scene.entries?.[side]??(scene.entry?.side===side?scene.entry:null);
    const center=(left+right)/2,assetWidth=Math.max(48,Math.min(122,right-left-28)),showStageLabel=settings.stageLabelVisible!==false,assetBottom=showStageLabel?430:462;
-   const shakeProgress=entry&&!long?Math.max(0,Math.min(1,entry.progress)):0,shakeEnvelope=Math.sin(shakeProgress*Math.PI);
+    const changing=Boolean(transition&&transition.from!==transition.to),shakeProgress=changing?Math.max(0,Math.min(1,transition.progress)):0,shakeEnvelope=Math.sin(shakeProgress*Math.PI);
    const shakeX=Math.sin(shakeProgress*Math.PI*10)*(side?-1:1)*4.2*shakeEnvelope;
    const shakeY=-Math.abs(Math.sin(shakeProgress*Math.PI*8))*1.8*shakeEnvelope;
    c.save();c.beginPath();c.roundRect(left,bodyTop,right-left,bottom-bodyTop,15);c.clip();
