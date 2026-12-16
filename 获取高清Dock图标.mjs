@@ -1,0 +1,2 @@
+import fs from 'node:fs/promises';
+await Promise.all([['phone',1146562108],['safari',1146562112],['messages',1146560473],['wechat',414478124]].map(async([name,id])=>{const j=await fetch('https://itunes.apple.com/lookup?id='+id).then(r=>r.json());const app=j.results[0];if(!app)throw Error(name);const url=app.artworkUrl512;const b=await fetch(url).then(r=>r.arrayBuffer());await fs.writeFile(new URL('./assets/原生图标_'+name+'.png',import.meta.url),new Uint8Array(b));console.log(name,app.trackName,url);}));

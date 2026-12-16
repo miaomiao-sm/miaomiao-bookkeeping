@@ -1,0 +1,105 @@
+{
+  "fileKey": "Xlq5vdv0VygHGMwNcHiJFy",
+  "nodeId": "1:780",
+  "name": "双人日常-双方有记录",
+  "assets": [
+    {
+      "key": "img2",
+      "url": "https://www.figma.com/api/mcp/asset/b1fa8f01-b4a3-478a-b76e-0c062c2ce2a0.png"
+    },
+    {
+      "key": "img3",
+      "url": "https://www.figma.com/api/mcp/asset/efaadc08-6d01-47c4-aff1-b4138c521170.png",
+      "file": "双人接食/日历猫爪.png"
+    },
+    {
+      "key": "img4",
+      "url": "https://www.figma.com/api/mcp/asset/a7f40d31-9e23-45a8-b4fa-1ea92764798e.png",
+      "file": "双人接食/顶棚投影.png"
+    },
+    {
+      "key": "img5",
+      "url": "https://www.figma.com/api/mcp/asset/3181314a-4843-42f3-a53e-a981b867c24d.png",
+      "file": "双人接食/立柱投影.png"
+    },
+    {
+      "key": "img6",
+      "url": "https://www.figma.com/api/mcp/asset/92e54d11-9124-4499-a9e6-89ad852166dd.png",
+      "file": "双人接食/店铺立柱.png"
+    },
+    {
+      "key": "img7",
+      "url": "https://www.figma.com/api/mcp/asset/b3a4904b-89f7-4532-8153-508bc81094b0.png",
+      "file": "双人接食/店铺底座.png"
+    },
+    {
+      "key": "img8",
+      "url": "https://www.figma.com/api/mcp/asset/0865fc72-1420-4751-b20b-5d64443cd0ee.png",
+      "file": "双人接食/店铺雨棚.png"
+    },
+    {
+      "key": "img9",
+      "url": "https://www.figma.com/api/mcp/asset/d9fb7a6f-128e-415b-b16d-af07dfada68e.png"
+    },
+    {
+      "key": "img10",
+      "url": "https://www.figma.com/api/mcp/asset/e014944c-c25d-4926-9367-46f735c21f17.png"
+    },
+    {
+      "key": "img12",
+      "url": "https://www.figma.com/api/mcp/asset/f9e4115e-ba95-4987-bdfa-dabe908da34b.png"
+    },
+    {
+      "key": "img13",
+      "url": "https://www.figma.com/api/mcp/asset/5d7ce5ec-1514-4d86-bb46-2660ad9c2119.png"
+    },
+    {
+      "key": "img14",
+      "url": "https://www.figma.com/api/mcp/asset/a672c160-e56b-4d45-af3f-1b165013931d.png"
+    },
+    {
+      "key": "img1080Px1",
+      "url": "https://www.figma.com/api/mcp/asset/1c88f3bf-ced8-4c02-83f6-abc22d161882.png",
+      "file": "双人接食/双方统计板.png"
+    },
+    {
+      "key": "imgAndroidWiFi",
+      "url": "https://www.figma.com/api/mcp/asset/716ab946-6c13-4078-9667-67e1042df1bb.svg",
+      "file": "双人接食/状态信号.svg"
+    },
+    {
+      "key": "img",
+      "url": "https://www.figma.com/api/mcp/asset/5030e52b-3263-402e-8185-8ae33685eaf9.svg",
+      "file": "双人接食/返回.svg"
+    },
+    {
+      "key": "img1",
+      "url": "https://www.figma.com/api/mcp/asset/3fc2e6e8-0b50-46fc-8395-8aaf79caeea7.svg",
+      "file": "双人接食/设置.svg"
+    },
+    {
+      "key": "imgEllipse1",
+      "url": "https://www.figma.com/api/mcp/asset/01e3815f-af0b-4abe-863b-b4df8d5d6de3.svg"
+    },
+    {
+      "key": "img11",
+      "url": "https://www.figma.com/api/mcp/asset/5f29ee92-b49d-4ede-af40-464013d4645f.svg"
+    },
+    {
+      "key": "imgVector1",
+      "url": "https://www.figma.com/api/mcp/asset/0c120130-6996-450a-b83b-d30688b54e8a.svg"
+    },
+    {
+      "key": "imgEllipse5",
+      "url": "https://www.figma.com/api/mcp/asset/9d7b6277-d58b-4115-b002-08bd8e4422f0.svg"
+    },
+    {
+      "key": "imgEllipse4",
+      "url": "https://www.figma.com/api/mcp/asset/5382a096-c768-4619-a0cf-2d535489d8c7.svg"
+    },
+    {
+      "key": "imgVector15",
+      "url": "https://www.figma.com/api/mcp/asset/84bd3ba7-5b89-4ead-ab50-19d34f72876a.svg"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+node_modules/
+.sites/
+*.tar.gz
+preview-*.log
+preview-*.err.log

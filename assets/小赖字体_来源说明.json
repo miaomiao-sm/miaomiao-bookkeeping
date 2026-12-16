@@ -1,0 +1,13 @@
+{
+  "originalFile": "C:\\Users\\Administrator\\Documents\\xwechat_files\\wxid_h4tmz7rvtkmy22_2cb7\\msg\\file\\2026-11\\Xiaolai-Regular.ttf",
+  "file": "小赖字体_常规.ttf",
+  "sha256": "e2f68daf0e72777a8cf58bc83de1b98634b251e537ddbfca24b0ae50d1802da2",
+  "bytes": 22220806,
+  "family": "Xiaolai / 小赖字体",
+  "version": "3.126",
+  "weight": "Regular (400)",
+  "runtimeAlias": "WidgetSans",
+  "scope": "工具操作界面、小票、素材中的文字、机身昵称/单位使用用户提供小赖字体；手机框架状态栏时间及搜索文字改用操作系统字体栈；金色七段数码绘制保留。",
+  "fontStorage": "原始完整TTF内置单HTML，无联网字体依赖；原字体文件保留作历史资源但不再加载/嵌入。",
+  "glyphCheck": "常用中文、数字、半角/全角加号、括号和日期标点覆盖检查通过。"
+}

@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-20",
+  "style": "以用户提供的竞品截图还原白色机身、两块独立深色屏、浅米白锯齿纸张；中间旧表情由用户指定的小厨师替代。替代此前蓝黄机身与做旧纸张方案。",
+  "scope": "手机模型、用户上传背景和数据流程保持原样。生成图只用于机身与纸张；屏幕数字以金色七段数码字轮绘制，小票动态绘制餐次与中文大卡单位。",
+  "assets": [
+    {
+      "file": "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\宣传素材\\小组件素材工具\\assets\\小票_白色双屏小厨师打印机_素材01.png",
+      "tool": "内置 image_gen",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit / identity-preserve. Image 1 is the EXACT printer body to edit. Image 2 provides the user's exact white smiling chef mascot with blue hand-drawn outlines, chef hat, lavender neckerchief, holding yellow and red seasoning containers over a blue striped mixing bowl. Make ONE targeted edit: replace the simple eyes/mouth/pink cheeks in the WHITE CENTER of image 1 with a compact, faithful cutout of that chef mascot and its blue mixing bowl from image 2. Preserve the mascot's recognizable original hand-drawn illustration, colors, face and chef hat. Use only the central chef and bowl motif; omit the image 2 slogan ribbon, surrounding condiment bottles, tomato, horizontal baseline, white curved border and stars, as these would not fit the small center area. Place the chef/bowl centered in the white gap between the screens, BELOW the existing green LED, within x42%-58% of the printer width, occupying about 44% of total printer height; do not cover or move the screens or LED. Remove the old face completely. Preserve every other feature of image 1: same overall dimensions and flat white shell, dark navy rear outlet, two SEPARATE completely blank dark screens, feet, and existing green LED. Keep the screen interiors blank: no numbers, names, avatars or text. Clean transparent alpha background with crisp clean outer edges: remove ALL isolated white flecks/fragments outside the actual printer outline, no white halo. No wallpaper, no paper, no scene, no extra text. Do not redesign the printer or the mascot. This is an isolated production sprite.",
+      "sha256": "815f203f1c4ec1ff7d07137bb0edc1a086a21fa4d79a91072fa9ad6e64717a6b"
+    },
+    {
+      "file": "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\宣传素材\\小组件素材工具\\assets\\小票_浅米白纸张_素材01.png",
+      "tool": "内置 image_gen",
+      "transparent_background": true,
+      "prompt": "Use case: precise-object-edit. Extract/reconstruct ONLY the blank receipt paper from the supplied screenshots as a production transparent sprite. Faithfully match the reference paper. One straight perfectly flat upright strip, width:height approximately 1:2.5, warm near-white ivory #fffef5, FLAT clean print-paper appearance. Straight vertical edges. ONLY the TOP edge has tiny regular sharp triangular zigzag teeth like the screenshot. Bottom edge straight, as it remains inside the machine. Very faint natural horizontal thermal-paper grain, almost invisible. Uniform very light tone, no visible fibers, no speckles, no yellow aging, no vignette, no wrinkling, no curled edges, no illustration aesthetic, no border outline. REMOVE all text, photos, dotted lines, printer and wallpaper so software can draw these dynamically. Just the BLANK near-white paper shape with genuine alpha transparency outside, tightly framed, straight orthographic front view. No scene or background. Do not redesign, decorate, color or age the reference paper.",
+      "sha256": "8de9d85fc0139707c8f70b54d9c8295396cdcdd4a3d025cc0e8aa4b69622c97e"
+    }
+  ],
+  "unused": "生成的手账背景未采用，已移出工具素材，存于恰饭啦v1.3.0/视觉参考/其他/小票_未采用手账背景_参考01.png，不参与打包或运行。",
+  "retiredAssets": [
+    {
+      "file": "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\视觉参考\\其他\\小票_未采用蓝黄机身_参考01.png",
+      "tool": "内置 image_gen",
+      "transparent_background": true,
+      "prompt": "Use case: stylized-concept. Asset type: a production UI sprite for a Chinese food journaling app's animated receipt printer. Generate ONE isolated front-facing tiny desktop thermal receipt printer body, on genuine transparent background. Wide horizontal silhouette with overall width-to-height ratio around 3.7:1. Orthographic straight-on view, perfectly level, symmetrical, zero perspective distortion. Cute understated hand-crafted 2.5D illustration, soft matte ivory white plastic shell, subtle paper-grain texture and clean charcoal outline, soft pale sky-blue accent on the left end and pale butter-yellow accent on the right end, matching a friendly hand-drawn meal-sticker app. Along the very top a narrow flat horizontal charcoal paper outlet with a straight upper edge: paper will be animated BEHIND this asset by code. Front has one wide dark charcoal/navy horizontal inset band across the face; leave this band completely BLANK so software can overlay two live calorie displays and a tiny minimal face. The central face is also drawn by software, so NO face in the image. Two small short flat feet, minimal integrated shadow only, isolated. Large high-resolution asset on a landscape canvas, object tightly framed with small transparent padding. No paper, no receipt, no text, no numbers, no letters, no logos, no buttons, no decorative food, no scenery, no background, no ground plane. Clean crisp edges and actual alpha transparency. This is the printer asset only, NOT a mockup or a full page.",
+      "sha256": "71a13283e4cb8b5021aa9363a42fbcd9f6c2e43ae1eb8d90f886b2c7eb8f4561",
+      "status": "已被用户指定的参考还原方案替代，不用于工具"
+    },
+    {
+      "file": "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\视觉参考\\其他\\小票_未采用做旧纸张_参考01.png",
+      "tool": "内置 image_gen",
+      "transparent_background": true,
+      "prompt": "Use case: product-mockup. Asset type: blank thermal receipt PAPER sprite for a food-journal app, over which software draws live text and food stickers. Generate just ONE long narrow upright rectangular strip of blank warm ivory thermal receipt paper, perfectly flat front-on, absolutely no perspective or curling. Width to height about 1:2.5. Actual transparent background around the paper, very tightly framed. Both top and bottom edges have fine small regular zigzag perforated tear teeth, side edges straight. Beautiful tactile subtle cream paper fibers and very faint warm speckles, understated natural paper softness. Near-uniform warm ivory fill, clean and readable so small dark text can be overlaid. Tiny soft side shadow only at the paper edges. Professional cute hand-crafted stationery asset, matching a blue/cream/yellow handmade receipt printer. NO text, NO lines, NO numbers, NO stamps, NO illustrations, NO logos, NO decorations, NO background, NO other objects. This is solely a production sprite of the blank physical paper, not a scene or wallpaper. Preserve transparency outside the strip.",
+      "sha256": "6b4840c55402d3f8774f0c263724fa743778e95c07dcea7428a028e706232702",
+      "status": "已被用户指定的参考还原方案替代，不用于工具"
+    }
+  ],
+  "references": [
+    "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\视觉参考\\其他\\小票打印_机身与抬头_参考01.png",
+    "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\视觉参考\\其他\\小票打印_餐次排版_参考02.png",
+    "D:\\AI工作台\\饮食记录\\恰饭啦v1.3.0\\视觉参考\\其他\\小票打印_小厨师形象_参考03.png"
+  ]
+}

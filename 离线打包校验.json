@@ -1,0 +1,1357 @@
+{
+  "file": "/D:/Codex-Qiafan-Test/%E5%8F%8C%E4%BA%BA%E8%AE%B0%E8%B4%A6_%E4%B8%80%E4%B8%AA%E6%97%B6%E9%97%B4%E7%9C%9F%E5%AE%9E%E9%A1%BA%E5%BA%8F_%E5%8D%95%E7%8B%AC%E4%BD%BF%E7%94%A8.html",
+  "bytes": 133286146,
+  "embeddedAssets": 224,
+  "uniqueAssets": 200,
+  "rawBytes": 105122248,
+  "uniqueBytes": 97675111,
+  "deduplicatedBytes": 7447137,
+  "storage": "inert data blocks; decode on first use; shared Blob URLs",
+  "external": "全部素材、字体、编码器和抠图模型内置，无需联网",
+  "checks": [
+    {
+      "file": "assets/1-1143_img.png",
+      "bytes": 187746,
+      "sha256": "51c3a64c7503c7b1a620d15b82f3db24747f7f5593a45a7d41c596be5aad04f4",
+      "id": "embedded-material-0"
+    },
+    {
+      "file": "assets/1-1143_img1.png",
+      "bytes": 1362512,
+      "sha256": "464ccc16c9ab49bec456bdece764ff2e782ab7fd6a026fca15f17fabd8f2c06a",
+      "id": "embedded-material-1"
+    },
+    {
+      "file": "assets/1-1143_img2.png",
+      "bytes": 25357,
+      "sha256": "2d8a90e05ee0efa1bb490b42ca4512d99be7684e1fd48c43144df7a5e8bfdfda",
+      "id": "embedded-material-2"
+    },
+    {
+      "file": "assets/1-1143_img3.png",
+      "bytes": 274963,
+      "sha256": "fddbd1ce362d04fdfacc4aedfce66700482af73368f04c24dc12015227d206ee",
+      "id": "embedded-material-3"
+    },
+    {
+      "file": "assets/1-1143_img4.png",
+      "bytes": 1049800,
+      "sha256": "0ef44f5cfa447052d9236041b29f15f09ab120653b78c1bf5c58bd2ee80fe55f",
+      "id": "embedded-material-4"
+    },
+    {
+      "file": "assets/1-1227_img.png",
+      "bytes": 187746,
+      "sha256": "51c3a64c7503c7b1a620d15b82f3db24747f7f5593a45a7d41c596be5aad04f4",
+      "id": "embedded-material-0"
+    },
+    {
+      "file": "assets/1-1227_img1.png",
+      "bytes": 1362512,
+      "sha256": "464ccc16c9ab49bec456bdece764ff2e782ab7fd6a026fca15f17fabd8f2c06a",
+      "id": "embedded-material-1"
+    },
+    {
+      "file": "assets/1-1227_img2.png",
+      "bytes": 304339,
+      "sha256": "3680a8eeaa31f23a0c97c491b332a789f3376b1fb7e05e1dd2630d368bacef86",
+      "id": "embedded-material-5"
+    },
+    {
+      "file": "assets/1-1227_img3.png",
+      "bytes": 25357,
+      "sha256": "2d8a90e05ee0efa1bb490b42ca4512d99be7684e1fd48c43144df7a5e8bfdfda",
+      "id": "embedded-material-2"
+    },
+    {
+      "file": "assets/1-1227_img4.png",
+      "bytes": 274963,
+      "sha256": "fddbd1ce362d04fdfacc4aedfce66700482af73368f04c24dc12015227d206ee",
+      "id": "embedded-material-3"
+    },
+    {
+      "file": "assets/1-1227_img5.png",
+      "bytes": 1417574,
+      "sha256": "06707d52459f34e5e68d3c3dce1925137a6f9c892eaf77b696123085adde2ee0",
+      "id": "embedded-material-6"
+    },
+    {
+      "file": "assets/1-1227_img6.png",
+      "bytes": 1984997,
+      "sha256": "2af4568584bad6f65e37dc042faeaee5b35e8ce194d036caa5724773199c9805",
+      "id": "embedded-material-7"
+    },
+    {
+      "file": "assets/1-1227_img8.png",
+      "bytes": 1839991,
+      "sha256": "a93b774e0bc875bfa229a553220a69c6a3502a12cf35228d835ef07bf06c8fb6",
+      "id": "embedded-material-8"
+    },
+    {
+      "file": "assets/1-1227_img10.png",
+      "bytes": 294434,
+      "sha256": "6235d88dfe3cd7957788f04cda87c5ea94b8c3b9da1057dfcb44b3fa1aec0458",
+      "id": "embedded-material-9"
+    },
+    {
+      "file": "assets/1-1227_imgVector1.svg",
+      "bytes": 1160,
+      "sha256": "b9963c4cfd155d7eeb97201acbc87d8744ab9c0b6e00323d16e730b2c48ba8d3",
+      "id": "embedded-material-10"
+    },
+    {
+      "file": "assets/1-1227_imgEllipse5.svg",
+      "bytes": 759,
+      "sha256": "9330dbdc2b1bbb6ffe5006e4b2c897260c633b12ff7388650097b82c12867e70",
+      "id": "embedded-material-11"
+    },
+    {
+      "file": "assets/1-1227_img7.svg",
+      "bytes": 65133,
+      "sha256": "3644c87747810974538c5551081ff21953d27bb674fc0a7498f01da320923dea",
+      "id": "embedded-material-12"
+    },
+    {
+      "file": "assets/1-1227_imgEllipse4.svg",
+      "bytes": 758,
+      "sha256": "85e11f4a8b728c5add3e668f2b116ef63c1b0657a426f97bd23b5bddae4b251e",
+      "id": "embedded-material-13"
+    },
+    {
+      "file": "assets/1-1227_img9.svg",
+      "bytes": 35412,
+      "sha256": "cf6c27feea070bc30e5bc5cbb4223faff4921066314a714fd40c9249f74d8796",
+      "id": "embedded-material-14"
+    },
+    {
+      "file": "assets/1-1303_img.png",
+      "bytes": 248449,
+      "sha256": "e76e52b955360af55e2b9491cfab82ed2c557cec86d3ccd866a8dc9f526bdc35",
+      "id": "embedded-material-15"
+    },
+    {
+      "file": "assets/1-1303_img3.png",
+      "bytes": 88997,
+      "sha256": "893b09ad40e191368cfa68bbe9cbca80bdb7cb99bfe81b960f195000575178bf",
+      "id": "embedded-material-16"
+    },
+    {
+      "file": "assets/1-1303_img1.png",
+      "bytes": 208016,
+      "sha256": "e0bad1b921d477f3fce9bbcd49b00e25760566cb9d754b6c985b4f3dc6fb4ed6",
+      "id": "embedded-material-17"
+    },
+    {
+      "file": "assets/1-1326_imgIOs.png",
+      "bytes": 254910,
+      "sha256": "6634a1ae7c8d971b3c36b7d6642f15693546890b4ef914c391a3480cfed5beec",
+      "id": "embedded-material-18"
+    },
+    {
+      "file": "assets/1-1326_img3.png",
+      "bytes": 274963,
+      "sha256": "fddbd1ce362d04fdfacc4aedfce66700482af73368f04c24dc12015227d206ee",
+      "id": "embedded-material-3"
+    },
+    {
+      "file": "assets/1-1326_img.png",
+      "bytes": 147310,
+      "sha256": "13139d94f359c7b0e9309f6ee33c487bcb858fc67d03dcaa1146270e3b7ccfd8",
+      "id": "embedded-material-19"
+    },
+    {
+      "file": "assets/预设食物_米饭.png",
+      "bytes": 1049800,
+      "sha256": "0ef44f5cfa447052d9236041b29f15f09ab120653b78c1bf5c58bd2ee80fe55f",
+      "id": "embedded-material-4"
+    },
+    {
+      "file": "assets/预设食物_面条.png",
+      "bytes": 1262633,
+      "sha256": "dfd9d4463b4419adab9795821af20937df5d488d4bac9bca6b936ed3d5870918",
+      "id": "embedded-material-20"
+    },
+    {
+      "file": "assets/预设食物_面包.png",
+      "bytes": 1263761,
+      "sha256": "8ea594b41d75166c08805f7831f574dc720064fc124b601c1dfbab312131eb16",
+      "id": "embedded-material-21"
+    },
+    {
+      "file": "assets/预设食物_汉堡.png",
+      "bytes": 1934444,
+      "sha256": "e38520845d579c34458d4cc94e5b83b1bb2252b066d3dc5755299612486e5146",
+      "id": "embedded-material-22"
+    },
+    {
+      "file": "assets/预设食物_玉米.png",
+      "bytes": 1241977,
+      "sha256": "2e7700aa676203788cd6cb58fd7017e10c0cb8d1d2afffc77e53f36276d8cb16",
+      "id": "embedded-material-23"
+    },
+    {
+      "file": "assets/小票_白色双屏小厨师打印机_素材01.png",
+      "bytes": 1369703,
+      "sha256": "815f203f1c4ec1ff7d07137bb0edc1a086a21fa4d79a91072fa9ad6e64717a6b",
+      "id": "embedded-material-24"
+    },
+    {
+      "file": "assets/小票_浅米白纸张_素材01.png",
+      "bytes": 1580652,
+      "sha256": "8de9d85fc0139707c8f70b54d9c8295396cdcdd4a3d025cc0e8aa4b69622c97e",
+      "id": "embedded-material-25"
+    },
+    {
+      "file": "assets/双人接食/日历猫爪.png",
+      "bytes": 1326171,
+      "sha256": "5ba6c1aa9aab4071d5d80fd1062c050f56e1884c3a165de6749914c291928325",
+      "id": "embedded-material-26"
+    },
+    {
+      "file": "assets/双人接食/顶棚投影.png",
+      "bytes": 27216,
+      "sha256": "da39c5b85e7f338ef7877263d704d6e902c48b82d108c1bf0634e62fe3e96e21",
+      "id": "embedded-material-27"
+    },
+    {
+      "file": "assets/双人接食/立柱投影.png",
+      "bytes": 17411,
+      "sha256": "5c489a978497e8ef59d65ebe47509c80aeff1ff2a30012bb797a84e26d948eb0",
+      "id": "embedded-material-28"
+    },
+    {
+      "file": "assets/双人接食/店铺立柱.png",
+      "bytes": 670966,
+      "sha256": "b7e5b7eb30a06e4fc4d440f32cc39dc8fdaa0fb5590f6ce3ab32ff7edf923a52",
+      "id": "embedded-material-29"
+    },
+    {
+      "file": "assets/双人接食/店铺底座.png",
+      "bytes": 181517,
+      "sha256": "b650c2af9a9dcaeff939a4efc465c0249fdf6354742cdbb631231a3edcaa71d0",
+      "id": "embedded-material-30"
+    },
+    {
+      "file": "assets/双人接食/店铺雨棚.png",
+      "bytes": 206602,
+      "sha256": "2aeeb8a88a47355cc4d835717d39c95d37b7ae7a41614f0acedd80d8a642b510",
+      "id": "embedded-material-31"
+    },
+    {
+      "file": "assets/双人接食/双方统计板.png",
+      "bytes": 382850,
+      "sha256": "f0f2ab4369d84174f038eacda5ae85c5d2a28d60c68ee194331532094d3debdd",
+      "id": "embedded-material-32"
+    },
+    {
+      "file": "assets/双人接食/状态信号.svg",
+      "bytes": 517,
+      "sha256": "d5422a89eddf08be6253186639f9a4d55fba12b79f002209936e141bba1ec491",
+      "id": "embedded-material-33"
+    },
+    {
+      "file": "assets/双人接食/返回.svg",
+      "bytes": 1315,
+      "sha256": "b866ba4798d40a45c5afe2b72d22b3b7b176c76700d46e675a85ebecef92a386",
+      "id": "embedded-material-34"
+    },
+    {
+      "file": "assets/双人接食/设置.svg",
+      "bytes": 3426,
+      "sha256": "0990a9ccb4baae37a9259ec7afd89423e8213db274afe5aaead6eb321b370c22",
+      "id": "embedded-material-35"
+    },
+    {
+      "file": "assets/双人接食/马桶-常规-张嘴-右.png",
+      "bytes": 256549,
+      "sha256": "d2e1d451e8f1edd5410cd276e5264a8bf6c03167d7e698c7cbc457644c0469fe",
+      "id": "embedded-material-36"
+    },
+    {
+      "file": "assets/双人接食/马桶-常规-闭嘴-左.png",
+      "bytes": 130631,
+      "sha256": "32c4b5e0ab585a45a207b9cf0f6b1390dc29c97b78a69f278ca3be3634851080",
+      "id": "embedded-material-37"
+    },
+    {
+      "file": "assets/双人接食/马桶-宽-闭嘴-右.png",
+      "bytes": 160246,
+      "sha256": "8eaa6d9f2cacb337ba5cf741a18af39be5e5919fb8897d3bd0385ac3a9a9dc46",
+      "id": "embedded-material-38"
+    },
+    {
+      "file": "assets/双人接食/马桶-宽-张嘴-左.png",
+      "bytes": 299429,
+      "sha256": "c8da7efe888db37148be64824a3c9cff2c9efd14fa0feef384a8dd38a49ad29e",
+      "id": "embedded-material-39"
+    },
+    {
+      "file": "assets/双人接食/马桶-窄-张嘴-左.png",
+      "bytes": 203482,
+      "sha256": "7c9dfc625e43c3dd63ba673f45913794eaba046a244ec0fc3dd98723e7d0f44e",
+      "id": "embedded-material-40"
+    },
+    {
+      "file": "assets/双人接食/马桶-窄-闭嘴-右.png",
+      "bytes": 104472,
+      "sha256": "3946e943caff82411fe33c657b7906141f4115dd080280cef1de40a6a43409ad",
+      "id": "embedded-material-41"
+    },
+    {
+      "file": "assets/双人接食/马桶-常规-闭嘴-右.png",
+      "bytes": 129383,
+      "sha256": "86ec14ef5ecde4585490af7cda1937930118974f815f349bc83c48377abef40c",
+      "id": "embedded-material-42"
+    },
+    {
+      "file": "assets/双人接食/马桶-常规-张嘴-左.png",
+      "bytes": 258088,
+      "sha256": "eb1fe81bb91b4573b676bb117d851ff690f3cc1c497cf694e455e87c71aa4ea2",
+      "id": "embedded-material-43"
+    },
+    {
+      "file": "assets/双人接食/马桶-窄-闭嘴-左.png",
+      "bytes": 105127,
+      "sha256": "f9a5a037dc63fb153ff447be7a61129d775630da3a77e79a38451d70cd0524f2",
+      "id": "embedded-material-44"
+    },
+    {
+      "file": "assets/双人接食/马桶-窄-张嘴-右.png",
+      "bytes": 202699,
+      "sha256": "c5c97c733194f410f8d1b16d7dc50743cb30564ec06f49e72ecb85a8d44d1480",
+      "id": "embedded-material-45"
+    },
+    {
+      "file": "assets/双人接食/马桶-宽-张嘴-右.png",
+      "bytes": 298043,
+      "sha256": "e817ff85da8df30d1d011242fa31004326261b3db24e65aab467ae1d7a0f6c27",
+      "id": "embedded-material-46"
+    },
+    {
+      "file": "assets/双人接食/马桶-宽-闭嘴-左.png",
+      "bytes": 160336,
+      "sha256": "a50b8f93b6f550c279728ac59e3b06fe5d92fe5bc4bd076eafe51b1ae3bba65e",
+      "id": "embedded-material-47"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-常规-张嘴-右.png",
+      "bytes": 162224,
+      "sha256": "fae3be5af9d45c5c76de452866086fdbb062762ff37ced817f0823d361a31438",
+      "id": "embedded-material-48"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-常规-闭嘴-左.png",
+      "bytes": 136217,
+      "sha256": "3d4271056938731ad991dd0b73d4203a1f79cf951fa31950590ce323c3f1c065",
+      "id": "embedded-material-49"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-宽-张嘴-右.png",
+      "bytes": 204270,
+      "sha256": "8aa7712aa015b15a2942e924b36503438cb294baa32151e635a59f2241b4c082",
+      "id": "embedded-material-50"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-宽-闭嘴-左.png",
+      "bytes": 159044,
+      "sha256": "06b6ffca63d6d227c5628e9d841018da660d6c7a9eec1713654a97ac7bb02b85",
+      "id": "embedded-material-51"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-窄-闭嘴-左.png",
+      "bytes": 126899,
+      "sha256": "22f493df657c017f4181e9dcf1da513fed8014a41630ce632932e11c248016f2",
+      "id": "embedded-material-52"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-窄-张嘴-右.png",
+      "bytes": 160867,
+      "sha256": "badf566ec799b5bbca41521a937fb356673a7988e3105f188bcebac6c8bbf5ac",
+      "id": "embedded-material-53"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-常规-闭嘴-右.png",
+      "bytes": 136753,
+      "sha256": "c6aab25203921e9e35d457f5610e3856b77e960d9498c744b26191b47384e838",
+      "id": "embedded-material-54"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-常规-张嘴-左.png",
+      "bytes": 162439,
+      "sha256": "957c4521bd6b34e96838d42e548d01384ddfd6d40da6556e4d9dc30ee2bde785",
+      "id": "embedded-material-55"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-窄-张嘴-左.png",
+      "bytes": 161187,
+      "sha256": "69124cb9f121e9358f526e44b11a443cee7512b438d3f38e2e4b4edb0fa11c5d",
+      "id": "embedded-material-56"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-窄-闭嘴-右.png",
+      "bytes": 127640,
+      "sha256": "05713ab644a702e642e301277fa46023a6d24b141db919248b8dc81351386c01",
+      "id": "embedded-material-57"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-宽-闭嘴-右.png",
+      "bytes": 159640,
+      "sha256": "a60d7d343a5ab3ed6e573c579d373834e0147a38ee2e28d5af0b8c770aa3de8a",
+      "id": "embedded-material-58"
+    },
+    {
+      "file": "assets/双人接食/鲨鱼-宽-张嘴-左.png",
+      "bytes": 203649,
+      "sha256": "76898a82676cd66eae6a98dd1f9c97a7705f1821b5031f7da2e15f0b113317f1",
+      "id": "embedded-material-59"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-常规-张嘴-右.png",
+      "bytes": 210227,
+      "sha256": "e8c41d83e46902a80f4d1c10184e785fd19237ab1bbb6b75f49417d134bacd46",
+      "id": "embedded-material-60"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-常规-闭嘴-左.png",
+      "bytes": 184705,
+      "sha256": "778d3cb0ae4ac3c889f0d4b58d25fa5e58811c0f129b09b093b1228caf31761b",
+      "id": "embedded-material-61"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-窄-张嘴-右.png",
+      "bytes": 185083,
+      "sha256": "b43596509c4cc6fd901229c38ef6bb5f54eaf5449dec0d545f592fc81dcff286",
+      "id": "embedded-material-62"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-窄-闭嘴-左.png",
+      "bytes": 155027,
+      "sha256": "5f0c7e6abb75cb3f4bda20c35711bc127e7c11d095f8a9dae82c8bc94679b0f8",
+      "id": "embedded-material-63"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-宽-闭嘴-左.png",
+      "bytes": 202125,
+      "sha256": "14539630e54b2c1b8a96067474a113e6258426bf5bb142e48768c793f1c48ce8",
+      "id": "embedded-material-64"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-宽-张嘴-右.png",
+      "bytes": 244175,
+      "sha256": "944580b0c1c88fc27d1b1fcf33ca0324569d6f0b49485e9dcb487ee9ee362e81",
+      "id": "embedded-material-65"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-宽-张嘴-左.png",
+      "bytes": 244175,
+      "sha256": "944580b0c1c88fc27d1b1fcf33ca0324569d6f0b49485e9dcb487ee9ee362e81",
+      "id": "embedded-material-65"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-宽-闭嘴-右.png",
+      "bytes": 202125,
+      "sha256": "14539630e54b2c1b8a96067474a113e6258426bf5bb142e48768c793f1c48ce8",
+      "id": "embedded-material-64"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-窄-闭嘴-右.png",
+      "bytes": 155027,
+      "sha256": "5f0c7e6abb75cb3f4bda20c35711bc127e7c11d095f8a9dae82c8bc94679b0f8",
+      "id": "embedded-material-63"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-窄-张嘴-左.png",
+      "bytes": 185083,
+      "sha256": "b43596509c4cc6fd901229c38ef6bb5f54eaf5449dec0d545f592fc81dcff286",
+      "id": "embedded-material-62"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-常规-闭嘴-右.png",
+      "bytes": 184705,
+      "sha256": "778d3cb0ae4ac3c889f0d4b58d25fa5e58811c0f129b09b093b1228caf31761b",
+      "id": "embedded-material-61"
+    },
+    {
+      "file": "assets/双人接食/奶牛猫-常规-张嘴-左.png",
+      "bytes": 210227,
+      "sha256": "e8c41d83e46902a80f4d1c10184e785fd19237ab1bbb6b75f49417d134bacd46",
+      "id": "embedded-material-60"
+    },
+    {
+      "file": "assets/双人接食/柴犬-常规-闭嘴-左.png",
+      "bytes": 214500,
+      "sha256": "ded90f33a958b672cafc74699e6bd16e6f2c2a18a33e1fafe3d6533a39ce9270",
+      "id": "embedded-material-66"
+    },
+    {
+      "file": "assets/双人接食/柴犬-常规-张嘴-右.png",
+      "bytes": 314335,
+      "sha256": "a053eda9b0034ebfaf7a279e0c91e7ac5f0d1401f44604969718ad17a8f32936",
+      "id": "embedded-material-67"
+    },
+    {
+      "file": "assets/双人接食/柴犬-宽-闭嘴-左.png",
+      "bytes": 183095,
+      "sha256": "1daf49905d87c2d19be397a7d5e485288b8661f7e4d0bdc76ff9831d108d6a9b",
+      "id": "embedded-material-68"
+    },
+    {
+      "file": "assets/双人接食/柴犬-宽-张嘴-右.png",
+      "bytes": 278635,
+      "sha256": "18e669eafaec2f70114213b37edfd1d7cd6da1c08ec5c7917f6c68487c210503",
+      "id": "embedded-material-69"
+    },
+    {
+      "file": "assets/双人接食/柴犬-窄-张嘴-右.png",
+      "bytes": 194665,
+      "sha256": "4565589414a1b2182c1aedc4094d2a87f54071a9cb30133313522f9629bfacaa",
+      "id": "embedded-material-70"
+    },
+    {
+      "file": "assets/双人接食/柴犬-窄-闭嘴-左.png",
+      "bytes": 124759,
+      "sha256": "6bd716c7ee2c3c1f0362dc72c921521f7ba550df6e74ca3849c679bbbfe1d9ab",
+      "id": "embedded-material-71"
+    },
+    {
+      "file": "assets/双人接食/柴犬-常规-张嘴-左.png",
+      "bytes": 314335,
+      "sha256": "a053eda9b0034ebfaf7a279e0c91e7ac5f0d1401f44604969718ad17a8f32936",
+      "id": "embedded-material-67"
+    },
+    {
+      "file": "assets/双人接食/柴犬-常规-闭嘴-右.png",
+      "bytes": 214500,
+      "sha256": "ded90f33a958b672cafc74699e6bd16e6f2c2a18a33e1fafe3d6533a39ce9270",
+      "id": "embedded-material-66"
+    },
+    {
+      "file": "assets/双人接食/柴犬-窄-闭嘴-右.png",
+      "bytes": 124759,
+      "sha256": "6bd716c7ee2c3c1f0362dc72c921521f7ba550df6e74ca3849c679bbbfe1d9ab",
+      "id": "embedded-material-71"
+    },
+    {
+      "file": "assets/双人接食/柴犬-窄-张嘴-左.png",
+      "bytes": 194665,
+      "sha256": "4565589414a1b2182c1aedc4094d2a87f54071a9cb30133313522f9629bfacaa",
+      "id": "embedded-material-70"
+    },
+    {
+      "file": "assets/双人接食/柴犬-宽-张嘴-左.png",
+      "bytes": 278635,
+      "sha256": "18e669eafaec2f70114213b37edfd1d7cd6da1c08ec5c7917f6c68487c210503",
+      "id": "embedded-material-69"
+    },
+    {
+      "file": "assets/双人接食/柴犬-宽-闭嘴-右.png",
+      "bytes": 183095,
+      "sha256": "1daf49905d87c2d19be397a7d5e485288b8661f7e4d0bdc76ff9831d108d6a9b",
+      "id": "embedded-material-68"
+    },
+    {
+      "file": "assets/双人接食/黄脸-常规-闭嘴-左.png",
+      "bytes": 213841,
+      "sha256": "5c3b81bd691e90f71991e0af1cd8830c5f6e085fdc9c952b2a593dd6c7f01e58",
+      "id": "embedded-material-72"
+    },
+    {
+      "file": "assets/双人接食/黄脸-常规-张嘴-右.png",
+      "bytes": 387345,
+      "sha256": "3424be990c61f5fc9ad4f721a17cd7b7d99f551c760ecdad537dd2d53b503241",
+      "id": "embedded-material-73"
+    },
+    {
+      "file": "assets/双人接食/黄脸-宽-闭嘴-左.png",
+      "bytes": 280805,
+      "sha256": "5874a2e0b319d05eb2a286d0a8057e0908487feaab7f6d234a3e14521ea7fb94",
+      "id": "embedded-material-74"
+    },
+    {
+      "file": "assets/双人接食/黄脸-宽-张嘴-右.png",
+      "bytes": 416875,
+      "sha256": "fd9e0ab57ef536a5b09ccf889b71a7966a9de42cad5f694cac1bbfd19fc5643b",
+      "id": "embedded-material-75"
+    },
+    {
+      "file": "assets/双人接食/黄脸-窄-张嘴-右.png",
+      "bytes": 300368,
+      "sha256": "484a555ba45dcb4b3fd979e3bcbc53b14f284b5b643c829a23fe265b2a834cf3",
+      "id": "embedded-material-76"
+    },
+    {
+      "file": "assets/双人接食/黄脸-窄-闭嘴-左.png",
+      "bytes": 181231,
+      "sha256": "34d0fb81dede2c87ca8d70af2d82d0cac03b9609e9ebd572972c502c8444e321",
+      "id": "embedded-material-77"
+    },
+    {
+      "file": "assets/双人接食/黄脸-常规-张嘴-左.png",
+      "bytes": 387345,
+      "sha256": "3424be990c61f5fc9ad4f721a17cd7b7d99f551c760ecdad537dd2d53b503241",
+      "id": "embedded-material-73"
+    },
+    {
+      "file": "assets/双人接食/黄脸-常规-闭嘴-右.png",
+      "bytes": 213841,
+      "sha256": "5c3b81bd691e90f71991e0af1cd8830c5f6e085fdc9c952b2a593dd6c7f01e58",
+      "id": "embedded-material-72"
+    },
+    {
+      "file": "assets/双人接食/黄脸-窄-闭嘴-右.png",
+      "bytes": 181231,
+      "sha256": "34d0fb81dede2c87ca8d70af2d82d0cac03b9609e9ebd572972c502c8444e321",
+      "id": "embedded-material-77"
+    },
+    {
+      "file": "assets/双人接食/黄脸-窄-张嘴-左.png",
+      "bytes": 300368,
+      "sha256": "484a555ba45dcb4b3fd979e3bcbc53b14f284b5b643c829a23fe265b2a834cf3",
+      "id": "embedded-material-76"
+    },
+    {
+      "file": "assets/双人接食/黄脸-宽-张嘴-左.png",
+      "bytes": 416875,
+      "sha256": "fd9e0ab57ef536a5b09ccf889b71a7966a9de42cad5f694cac1bbfd19fc5643b",
+      "id": "embedded-material-75"
+    },
+    {
+      "file": "assets/双人接食/黄脸-宽-闭嘴-右.png",
+      "bytes": 280805,
+      "sha256": "5874a2e0b319d05eb2a286d0a8057e0908487feaab7f6d234a3e14521ea7fb94",
+      "id": "embedded-material-74"
+    },
+    {
+      "file": "assets/双人接食/手提袋-常规-张嘴-右.png",
+      "bytes": 427063,
+      "sha256": "cb16002500033109e899810a927313daf79e7519530ba779151b7789e5f06eac",
+      "id": "embedded-material-78"
+    },
+    {
+      "file": "assets/双人接食/手提袋-常规-闭嘴-左.png",
+      "bytes": 492184,
+      "sha256": "fa378468134f0c295386890298432c419543ce48dab5f3d63a05344bb647df83",
+      "id": "embedded-material-79"
+    },
+    {
+      "file": "assets/双人接食/手提袋-窄-张嘴-右.png",
+      "bytes": 320884,
+      "sha256": "249d75cadf2c5a61e52b9c345201f689971e10eef58174a5ac979a81cf1852b1",
+      "id": "embedded-material-80"
+    },
+    {
+      "file": "assets/双人接食/手提袋-窄-闭嘴-左.png",
+      "bytes": 381644,
+      "sha256": "2ddca45a2e2df990826a6b336b038edc3206145bb4b9a991ce97b658d079ffe2",
+      "id": "embedded-material-81"
+    },
+    {
+      "file": "assets/双人接食/手提袋-宽-闭嘴-左.png",
+      "bytes": 500264,
+      "sha256": "eb112506764927b053ead9c81a78677584f213f45a094c49f309bfb6ff6e0bd7",
+      "id": "embedded-material-82"
+    },
+    {
+      "file": "assets/双人接食/手提袋-宽-张嘴-右.png",
+      "bytes": 420174,
+      "sha256": "8cbd5ca4d8232a0ba3cd459eafedf28d8549012096e5ea683588ba68ad137dfe",
+      "id": "embedded-material-83"
+    },
+    {
+      "file": "assets/双人接食/手提袋-常规-闭嘴-右.png",
+      "bytes": 495623,
+      "sha256": "f1c2d3f5c4974ac48784714274f03daf11b9714a098ebf3a658a6988737706b3",
+      "id": "embedded-material-84"
+    },
+    {
+      "file": "assets/双人接食/手提袋-常规-张嘴-左.png",
+      "bytes": 426815,
+      "sha256": "16d03c1ebe1f806c52bfa2ad0a436fe7bf6e4dcceffee5397b21663044db4c29",
+      "id": "embedded-material-85"
+    },
+    {
+      "file": "assets/双人接食/手提袋-宽-张嘴-左.png",
+      "bytes": 420460,
+      "sha256": "afa677ca28fdf4b44b8474e83f0d97da3e940c42b6a73abadcd624fe2cddf6c0",
+      "id": "embedded-material-86"
+    },
+    {
+      "file": "assets/双人接食/手提袋-宽-闭嘴-右.png",
+      "bytes": 499821,
+      "sha256": "085f5e970c0605f14b5a3d4dc29fbd73656935c0bff0d517fbef6262c0f7ddcd",
+      "id": "embedded-material-87"
+    },
+    {
+      "file": "assets/双人接食/手提袋-窄-闭嘴-右.png",
+      "bytes": 377896,
+      "sha256": "9af8eb8b32a3a3b6bcd686de0b75dc3c51d5f26bebfe025b8fd5cc5aa1371e39",
+      "id": "embedded-material-88"
+    },
+    {
+      "file": "assets/双人接食/手提袋-窄-张嘴-左.png",
+      "bytes": 326311,
+      "sha256": "f5f5993995a89c1cd7c900fdf8e19e12d8bd23f829913f299cf77059869843c7",
+      "id": "embedded-material-89"
+    },
+    {
+      "file": "assets/喵喵记账_品牌Logo.png",
+      "bytes": 8327,
+      "sha256": "36787c699e96f2618673a43ed980d8c330aa39a88ba0944411e442e7425e3551",
+      "id": "embedded-material-90"
+    },
+    {
+      "file": "assets/表情回复/表情回复_蓝色文字_素材01.svg",
+      "bytes": 214823,
+      "sha256": "c03d0a7acf961a94ec37ba17a868d635adfa7d1d271f368d4f2f1daba3aeaddf",
+      "id": "embedded-material-91"
+    },
+    {
+      "file": "assets/表情回复/表情回复_爱心_素材02.svg",
+      "bytes": 312916,
+      "sha256": "28c2775a3658c92a05d644738abd7ed11f5e702e48e1fcfe2d16bd2e952dab3e",
+      "id": "embedded-material-92"
+    },
+    {
+      "file": "assets/表情回复/表情回复_便便_素材03.svg",
+      "bytes": 322603,
+      "sha256": "1449d5c872dbd142118313e0f36868e92394ce785a93ff5dffee78568d974472",
+      "id": "embedded-material-93"
+    },
+    {
+      "file": "assets/表情回复/表情回复_刀叉_素材04.svg",
+      "bytes": 231896,
+      "sha256": "0c3d08e40c16c6f69bffe5d373b27751589c60f61dfc1cd6dcbf59fccd2bb139",
+      "id": "embedded-material-94"
+    },
+    {
+      "file": "assets/表情回复/表情回复_点赞_素材05.svg",
+      "bytes": 240383,
+      "sha256": "feffd68b719c34b16c4e79f85e70e0cbf907836a79084ca73c3ff9bb7a117cc7",
+      "id": "embedded-material-95"
+    },
+    {
+      "file": "assets/表情回复/表情回复_顶级_素材06.svg",
+      "bytes": 439470,
+      "sha256": "c6e8f158dec116ffb0c8ba21201488f54c0548fa1738ac8dde817f0608d3c300",
+      "id": "embedded-material-96"
+    },
+    {
+      "file": "assets/表情回复/表情回复_夯_素材07.svg",
+      "bytes": 345055,
+      "sha256": "9044e3b609cf598c428d08c7351e3814fe47dbd3620ea56beef21ac0769bebaf",
+      "id": "embedded-material-97"
+    },
+    {
+      "file": "assets/表情回复/表情回复_感叹号_素材08.svg",
+      "bytes": 246837,
+      "sha256": "fbb24edfadbaacbd58d52cfe157c9699b29a008276ac1d659c3c7a2ac948f10a",
+      "id": "embedded-material-98"
+    },
+    {
+      "file": "assets/表情回复/表情回复_微笑_素材09.svg",
+      "bytes": 331618,
+      "sha256": "a6b8aee070136cba102306a9e208a076c251cbca8dff7cdc5711567525217c85",
+      "id": "embedded-material-99"
+    },
+    {
+      "file": "assets/表情回复/表情回复_火焰_素材10.svg",
+      "bytes": 242120,
+      "sha256": "43b3e158c081f246b6f9ef37fe80f0e23d15ef8a30f125250c4cdf606a4888ce",
+      "id": "embedded-material-100"
+    },
+    {
+      "file": "assets/表情回复/表情回复_筷子_素材11.svg",
+      "bytes": 230519,
+      "sha256": "95702b17aa4c04cd020a13c60a5188781690ebf53c68bfabb1d2cd948436f8c1",
+      "id": "embedded-material-101"
+    },
+    {
+      "file": "assets/表情回复/表情回复_踩_素材12.svg",
+      "bytes": 232041,
+      "sha256": "6b84f226a21cbbb8caa5a9473d981a85abb566e9befb79d317a9245372311ac0",
+      "id": "embedded-material-102"
+    },
+    {
+      "file": "assets/表情回复/表情回复_拉完了_素材13.svg",
+      "bytes": 619562,
+      "sha256": "497238857444c4d6ce3625c67c5f7b62c2ebdae90b78fa92a46ed2c0e8b5d5c9",
+      "id": "embedded-material-103"
+    },
+    {
+      "file": "assets/表情回复/表情回复_难受_素材14.svg",
+      "bytes": 345154,
+      "sha256": "0d1955559f757cc079d4195bd01e88efc146a62a3305cddf83dc9a35f4e48a84",
+      "id": "embedded-material-104"
+    },
+    {
+      "file": "assets/表情回复/表情回复_人上人_素材15.svg",
+      "bytes": 433594,
+      "sha256": "171f9c9a201e09741b7246a8aca0b46328a7c699e9c93ca7ebc2a2ae3553d464",
+      "id": "embedded-material-105"
+    },
+    {
+      "file": "assets/表情回复/表情回复_问号_素材16.svg",
+      "bytes": 156218,
+      "sha256": "869f1c79ccb693d557a5f3207c055ef09a747524dc0d39db3e5376aa013b20f8",
+      "id": "embedded-material-106"
+    },
+    {
+      "file": "assets/表情回复/表情回复_爱心眼_素材17.svg",
+      "bytes": 299666,
+      "sha256": "657eb2038daa273025e3f239da5d32864c32ae2cc0c2bf8e6ded4ee00b143aea",
+      "id": "embedded-material-107"
+    },
+    {
+      "file": "assets/表情回复/表情回复_NPC_素材18.svg",
+      "bytes": 573138,
+      "sha256": "363618763816dd10ef51063081186ba065237e8d6d4e185d359dc4196d7e4dc5",
+      "id": "embedded-material-108"
+    },
+    {
+      "file": "assets/表情回复/表情回复_玫瑰_素材19.svg",
+      "bytes": 214600,
+      "sha256": "506894a463887d65207a3e001b23f258aedde51612192bb0da0886e19f55996d",
+      "id": "embedded-material-109"
+    },
+    {
+      "file": "assets/饮食审批/原版票据框.png",
+      "bytes": 21556,
+      "sha256": "e14c832984e4e0e3bdb85adbe5a0089f648770709e850cd8c079f2841647e3b1",
+      "id": "embedded-material-110"
+    },
+    {
+      "file": "assets/饮食审批/原版同意按钮.png",
+      "bytes": 2876,
+      "sha256": "33f046db53bae42045fdddbb65c90d2ee97715bbfa6fe731fbdfa3536e6307bf",
+      "id": "embedded-material-111"
+    },
+    {
+      "file": "assets/饮食审批/原版不同意按钮.png",
+      "bytes": 2992,
+      "sha256": "228fa41299261df544338d2df145c5fee8503e5910c10a6d89208fea8b4b5f4c",
+      "id": "embedded-material-112"
+    },
+    {
+      "file": "assets/饮食审批/原版同意举牌.png",
+      "bytes": 1799,
+      "sha256": "695dd4a58f1b76f8c04b609914297756e79d2ff34cc0e74332f0fe523a04b297",
+      "id": "embedded-material-113"
+    },
+    {
+      "file": "assets/饮食审批/原版不同意举牌.png",
+      "bytes": 1667,
+      "sha256": "7040a3eb194ae0209ce31b6db751834c42568ed615add638c55c663554a52f3f",
+      "id": "embedded-material-114"
+    },
+    {
+      "file": "assets/饮食审批/原版等待处理.png",
+      "bytes": 2283,
+      "sha256": "c50ec2e627bf821ba56493d8517f381fd4f7603932bac3f21cbf01b72f9adf6a",
+      "id": "embedded-material-115"
+    },
+    {
+      "file": "assets/饮食审批/原版分享撤回.png",
+      "bytes": 4132,
+      "sha256": "0f9e54adf5885cd3b8ae063bb3f1921a142fd12f24aa06d84ae7c66d495f9b8d",
+      "id": "embedded-material-116"
+    },
+    {
+      "file": "assets/饮食审批/原版已通过.png",
+      "bytes": 6275,
+      "sha256": "2b2741e19d481fab1f9ce722d2b7540f8b8c3e2bb2b12b608c2480e3e1d5e51d",
+      "id": "embedded-material-117"
+    },
+    {
+      "file": "assets/饮食审批/原版未通过.png",
+      "bytes": 6045,
+      "sha256": "4f7e5da73de21cf4e8265fba90786ebb28b63e9c1af5a3eb912f58bfa6cb150d",
+      "id": "embedded-material-118"
+    },
+    {
+      "file": "assets/饮食审批/原版未达成意见.png",
+      "bytes": 1250,
+      "sha256": "021195414380c62ff43ccfc9f8fd7770533e81df07fb3778835a84dacc79137e",
+      "id": "embedded-material-119"
+    },
+    {
+      "file": "assets/饮食审批/原版已撤回.png",
+      "bytes": 922,
+      "sha256": "23b05498884d824165d5a8ae7fa4894f1aa5c96e5e58cc99af001038729c77bc",
+      "id": "embedded-material-120"
+    },
+    {
+      "file": "assets/饮食审批/原版已失效.png",
+      "bytes": 896,
+      "sha256": "b4ddb6829a86f78b077ea013224c56c292caf2e0deda496c67c04841c8650ccf",
+      "id": "embedded-material-121"
+    },
+    {
+      "file": "assets/饮食审批/原版已投票.png",
+      "bytes": 2176,
+      "sha256": "6086f445f6437b20036c004f14aba0071e0e747c17e01c3ed576142ccc200c41",
+      "id": "embedded-material-122"
+    },
+    {
+      "file": "assets/饮食审批/原版审批示例餐图.png",
+      "bytes": 155867,
+      "sha256": "587fea2656fee0cc62175de8e7a8b26cb6841cf568c90ccb83bc7fb069c4e3be",
+      "id": "embedded-material-123"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00000.png",
+      "bytes": 103839,
+      "sha256": "eb0753c32a06f36a6a9bdebe5c94a19b99f7918177830bb4f26bc3cb7f5a88a1",
+      "id": "embedded-material-124"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00001.png",
+      "bytes": 104087,
+      "sha256": "dad8a76a1b9a96ef0bff96dc71da6d737f68f10aee2d4aae653ba13acae07158",
+      "id": "embedded-material-125"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00002.png",
+      "bytes": 104310,
+      "sha256": "26f222aae0ba21119458ba07ee9acabca8bda2eaadf08e9df7a3746464cfd5ad",
+      "id": "embedded-material-126"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00003.png",
+      "bytes": 105598,
+      "sha256": "178b36a833a0a854acac63ae21586693d4e05d5aa491795976853615511679a7",
+      "id": "embedded-material-127"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00004.png",
+      "bytes": 144405,
+      "sha256": "b3aba11c5fa323c3431dadb24451b4e4ae3cd9608ef6efde56032182c006e90d",
+      "id": "embedded-material-128"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00005.png",
+      "bytes": 182006,
+      "sha256": "c861e71967b2b138c5312615a3d302d00fdb02fd5748dc3cc19f5859721f06a5",
+      "id": "embedded-material-129"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00006.png",
+      "bytes": 186161,
+      "sha256": "af8426f72461a0a0931c2ac0584247a50331be236bc63a91045a089af7b9595b",
+      "id": "embedded-material-130"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00007.png",
+      "bytes": 187969,
+      "sha256": "d3ad7b550ca9004287568c7fa7f6ff9c4602e22dad61197dc9d1df9d87b8fd95",
+      "id": "embedded-material-131"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00008.png",
+      "bytes": 188195,
+      "sha256": "bafb79c0fd0d8871eebc7b83fec225d7a179285d72284c9441551136fef5c8c7",
+      "id": "embedded-material-132"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00009.png",
+      "bytes": 185811,
+      "sha256": "c8903c789ea6b9f5c2541c998b9025ec33a1164801b8ede1e6b4d6c2b1274050",
+      "id": "embedded-material-133"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00010.png",
+      "bytes": 185804,
+      "sha256": "02892d95954c7e2c6f3ab1d6f0944c13203a2b19df487957d7b18d79fd06a389",
+      "id": "embedded-material-134"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00011.png",
+      "bytes": 185763,
+      "sha256": "5ec1c85693ac4f7e1c103d9fddb8a988c5ef41d93da505e6815faf8d52744300",
+      "id": "embedded-material-135"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00012.png",
+      "bytes": 192036,
+      "sha256": "c79488a14321ec8444afbf6be752adcdfbe7fedd74efe09652b26b95c73dadfa",
+      "id": "embedded-material-136"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00013.png",
+      "bytes": 191674,
+      "sha256": "9684d0155e91dc686c7c6801038d8fe5d8a742f6f292971df687fc8a748e84c0",
+      "id": "embedded-material-137"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00014.png",
+      "bytes": 191729,
+      "sha256": "4f69e2712bfadcde04a1b336cad1a4248c5bec1ae82dd2bdac685329b73ccf31",
+      "id": "embedded-material-138"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00015.png",
+      "bytes": 193092,
+      "sha256": "04121e774cd615982ce50045defe0f501419e223f88d00650761c3d5cb95a014",
+      "id": "embedded-material-139"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00016.png",
+      "bytes": 192894,
+      "sha256": "ace249cef14e7c8fa998bf0889d1b09bd80b7b4fc3507ba08a484e18b3778a86",
+      "id": "embedded-material-140"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00017.png",
+      "bytes": 193050,
+      "sha256": "a56ebf03063e0d014f8daf5c66d696f73ffcd4e08cee0cbb0330f4ba16cf38be",
+      "id": "embedded-material-141"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00018.png",
+      "bytes": 200242,
+      "sha256": "73d0f52a765164d4e6b798341270ce53bfc0075f84fcf85aeb293daa2e1d0abb",
+      "id": "embedded-material-142"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00019.png",
+      "bytes": 200112,
+      "sha256": "90a09152312e404874cf6dec0b0b7daeb0f9f735992b1eca2d63210ccb641009",
+      "id": "embedded-material-143"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00020.png",
+      "bytes": 200346,
+      "sha256": "5ba4c1cf90de6752deb643bfa79a258043bb464ab79f2efe0aeb5535f3a44db5",
+      "id": "embedded-material-144"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00021.png",
+      "bytes": 193100,
+      "sha256": "d097c8635fd04f9ed1924d263b498e109cff91cb1c4f3fcc48e09bc32b7af43d",
+      "id": "embedded-material-145"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00022.png",
+      "bytes": 193390,
+      "sha256": "d2231e9252f806c8bdbae4432a940853236f8be1d7cbd883e04ad83d34c83fab",
+      "id": "embedded-material-146"
+    },
+    {
+      "file": "assets/饮食审批/动态通过举牌/动态通过_00023.png",
+      "bytes": 193525,
+      "sha256": "39da38445ac9794ffc552dbed22ed8e31d372b0ae63dcb698d8f5adc23856baf",
+      "id": "embedded-material-147"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00000.png",
+      "bytes": 79970,
+      "sha256": "a6b3c55167772df26d0e45ee2d0ec4811ba5c6c50f8222f1ad598feff2b615ea",
+      "id": "embedded-material-148"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00001.png",
+      "bytes": 79773,
+      "sha256": "6353d665db48a821a3cb8dcf377b8b4cb1f96fb1cc2c69c971c85723c1c27639",
+      "id": "embedded-material-149"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00002.png",
+      "bytes": 79509,
+      "sha256": "8c29ade6d000636aac70588a009073b1396ef36f9badd5ed621ce0c97df6a264",
+      "id": "embedded-material-150"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00003.png",
+      "bytes": 81008,
+      "sha256": "291927911c0853a6e648b6213beb06f8e728b110dffc2395d2b736859fcc5e6e",
+      "id": "embedded-material-151"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00004.png",
+      "bytes": 109262,
+      "sha256": "433327b27c8f7c74559f18c21877cac63f2988f9b8ba4a2ccb626b8ea22c08e2",
+      "id": "embedded-material-152"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00005.png",
+      "bytes": 147426,
+      "sha256": "bbdce31b7e9aa4a08733e4081416581a654059d661c75cbc2e53d827f96a08ba",
+      "id": "embedded-material-153"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00006.png",
+      "bytes": 150567,
+      "sha256": "63da08638576035e647d47bf0c424ade99127bbe3e645f900be85d381293bd8a",
+      "id": "embedded-material-154"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00007.png",
+      "bytes": 150710,
+      "sha256": "fe6a3585d868bc5b2efce95886b44eeb17db44f5740a77800865a1ce276ab3a6",
+      "id": "embedded-material-155"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00008.png",
+      "bytes": 151306,
+      "sha256": "99f5de4ca750266c5a03e73b9847639d6330d21501d00d57efabc9c0aa98a61b",
+      "id": "embedded-material-156"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00009.png",
+      "bytes": 150235,
+      "sha256": "fab1866db158fbf3f100ab56b6ca968e8d1ea20d4f1f7f53f7e998653dfe06e4",
+      "id": "embedded-material-157"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00010.png",
+      "bytes": 150071,
+      "sha256": "ed5929fe811f64c8712cb436f7d5f2eb100e2234c8b22dcf3da8013a286c52f1",
+      "id": "embedded-material-158"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00011.png",
+      "bytes": 150457,
+      "sha256": "36b7eb572163f00278b95849bed839f4de195952f158a5b4f4390b457d6162e7",
+      "id": "embedded-material-159"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00012.png",
+      "bytes": 152981,
+      "sha256": "4410c3f2c79b428c60a02c966783250b15f101853bd5ac8f663301bdd59d8986",
+      "id": "embedded-material-160"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00013.png",
+      "bytes": 153390,
+      "sha256": "11849c49f367ae734d8c703300cf5eb05fecd0f2026e631d575ed5757d818d5b",
+      "id": "embedded-material-161"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00014.png",
+      "bytes": 153434,
+      "sha256": "2abba41d904efaceeb5e457ff3d0c68eae6487eef41c27dc10707ea729bf28c0",
+      "id": "embedded-material-162"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00015.png",
+      "bytes": 154147,
+      "sha256": "20ed2de8cf4d1a2343d375149e6d86d6254f750cbd9c49987617fb1d68b9122d",
+      "id": "embedded-material-163"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00016.png",
+      "bytes": 154392,
+      "sha256": "e16ab25ad87e0ace3b87a23eacadf9f4160e81e5b3a6166c85e4f0315cdafdca",
+      "id": "embedded-material-164"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00017.png",
+      "bytes": 154056,
+      "sha256": "e4b5ecb0bbc58d6f95859dec546eb0f9e54155b71f3017bb4968aa491d9566c1",
+      "id": "embedded-material-165"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00018.png",
+      "bytes": 157162,
+      "sha256": "5ef467d351e7275feea4109ec2b04410d2f5aa62911ef3c3d779a6ec026b7277",
+      "id": "embedded-material-166"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00019.png",
+      "bytes": 157311,
+      "sha256": "8ebd6364f28e4c10dca86da90ec112d24c0d46120e480cfa352d530bef450d25",
+      "id": "embedded-material-167"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00020.png",
+      "bytes": 157169,
+      "sha256": "f625d5b096ec56f852cfd2e6db884e4b5d56271ebebfb2cf6177f73c8f0978ec",
+      "id": "embedded-material-168"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00021.png",
+      "bytes": 153575,
+      "sha256": "65f73e08f265b67f9426d4a428f5e0fb676d72206b69d62a179265c93092b85e",
+      "id": "embedded-material-169"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00022.png",
+      "bytes": 153570,
+      "sha256": "92cc07708a97331f6509803769e351b85662e9be0a6936ec7e87afc6d17d72f7",
+      "id": "embedded-material-170"
+    },
+    {
+      "file": "assets/饮食审批/动态不通过举牌/动态不通过_00023.png",
+      "bytes": 153664,
+      "sha256": "8ea49d2149cb694c5b85436f693a11c84202048a9ada3d060853d7f3e231b407",
+      "id": "embedded-material-171"
+    },
+    {
+      "file": "assets/记账搭子/money-1.png",
+      "bytes": 172577,
+      "sha256": "64cafb0851ef94bc46828346d60c06f658eafbed2f88c7fdc491c1324785da02",
+      "id": "embedded-material-172"
+    },
+    {
+      "file": "assets/记账搭子/money-2.png",
+      "bytes": 163897,
+      "sha256": "3341d89e2e16d01ffcf4e066c614344101563b32fc0e80cd781a2e7080877901",
+      "id": "embedded-material-173"
+    },
+    {
+      "file": "assets/记账搭子/money-3.png",
+      "bytes": 155552,
+      "sha256": "ae02716745b6c28589e542e641b6513615726529212531df198cb7c0ad8cdb90",
+      "id": "embedded-material-174"
+    },
+    {
+      "file": "assets/记账搭子/money-4.png",
+      "bytes": 132630,
+      "sha256": "f19dbaec295293467c0da3459e5c041f9611b2a4bb79ea21e60cf7d096fe307b",
+      "id": "embedded-material-175"
+    },
+    {
+      "file": "assets/记账搭子/money-5.png",
+      "bytes": 80901,
+      "sha256": "eebb728717a1e886fc2f051a2c782235e4121e6406e3dbdf777e95418170f491",
+      "id": "embedded-material-176"
+    },
+    {
+      "file": "assets/记账搭子/money-6.png",
+      "bytes": 93022,
+      "sha256": "2b220961ff4126a0c0de9e88b0dadee0bb7a02933fd9502e04dbf39e076b329b",
+      "id": "embedded-material-177"
+    },
+    {
+      "file": "assets/记账搭子/home-1.png",
+      "bytes": 220116,
+      "sha256": "0ad0e8eb24f684caebe23c887a6bc091b4c28f3c1ad999e031b7bfa2968e03f4",
+      "id": "embedded-material-178"
+    },
+    {
+      "file": "assets/记账搭子/home-2.png",
+      "bytes": 180846,
+      "sha256": "7808ddc99a0901f28697aae238d89cad4c500ff73d28622c0f447585f6f57284",
+      "id": "embedded-material-179"
+    },
+    {
+      "file": "assets/记账搭子/home-3.png",
+      "bytes": 152876,
+      "sha256": "ab63bb4516587dd163fba8c593bee984ea0cf47837221d94b45e377df7fe231f",
+      "id": "embedded-material-180"
+    },
+    {
+      "file": "assets/记账搭子/home-4.png",
+      "bytes": 189791,
+      "sha256": "5043ae5052f168d102d51a6db959f96713d3a78581169f79636690dc33601e6a",
+      "id": "embedded-material-181"
+    },
+    {
+      "file": "assets/记账搭子/home-5.png",
+      "bytes": 140363,
+      "sha256": "e2acd90ac801ec0b73320718f377a563358f2fb4b37a8245ab85b2675313b7b6",
+      "id": "embedded-material-182"
+    },
+    {
+      "file": "assets/记账搭子/home-6.png",
+      "bytes": 177996,
+      "sha256": "c196100bc7799e8a0ed6c4e4b91bd54ea3567e1d38228ad60b0164d4bf6d689e",
+      "id": "embedded-material-183"
+    },
+    {
+      "file": "assets/记账搭子/travel-1.png",
+      "bytes": 169567,
+      "sha256": "4db087c50e1a135cc793d4f94699dd60c8a4c68efb4a9d95cdb52771dab1e9b9",
+      "id": "embedded-material-184"
+    },
+    {
+      "file": "assets/记账搭子/travel-2.png",
+      "bytes": 128099,
+      "sha256": "fcaebeffcb80a864f6815361db1303f6b8388ec12d9c8f44dd04d492aa562cb9",
+      "id": "embedded-material-185"
+    },
+    {
+      "file": "assets/记账搭子/travel-3.png",
+      "bytes": 138379,
+      "sha256": "6fdc7d9febd0b76215a85ab1ebf1230705c7668b7e382775103fe21338791bd2",
+      "id": "embedded-material-186"
+    },
+    {
+      "file": "assets/记账搭子/travel-4.png",
+      "bytes": 116739,
+      "sha256": "63419e6b915b179512cbcb85f567a01d34defb6ab7dd5a49f9476ce33345cbe9",
+      "id": "embedded-material-187"
+    },
+    {
+      "file": "assets/记账搭子/travel-5.png",
+      "bytes": 111536,
+      "sha256": "5853d0877491080da0b5058fc6d5cabb210b429cd908384bf05bbbeb49a5fee7",
+      "id": "embedded-material-188"
+    },
+    {
+      "file": "assets/记账搭子/travel-6.png",
+      "bytes": 96247,
+      "sha256": "f721fc401ee3781469fe2d722d8a5737302012e236dd785c03cb7d0faf03852c",
+      "id": "embedded-material-189"
+    },
+    {
+      "file": "assets/原生图标_phone.png",
+      "bytes": 20707,
+      "sha256": "00f48742e47a6ce966b459f4a973561639ee3e6b8e8d2e51878a29001e74e562",
+      "id": "embedded-material-190"
+    },
+    {
+      "file": "assets/原生图标_safari.png",
+      "bytes": 40744,
+      "sha256": "22af82c992ed2ea73a813185f0dca3fc3fc0bb92b392829ec2e1cfe90e03ea79",
+      "id": "embedded-material-191"
+    },
+    {
+      "file": "assets/原生图标_messages.png",
+      "bytes": 20552,
+      "sha256": "1832efc1dcb933915a12244cef4f816bb31d869d634aff7c9932ddab25eff0dc",
+      "id": "embedded-material-192"
+    },
+    {
+      "file": "assets/原生图标_wechat.png",
+      "bytes": 19462,
+      "sha256": "c191157c5583055e7f2ec19f532b83f80d439f27f3809651151d8e8dcae1b019",
+      "id": "embedded-material-193"
+    },
+    {
+      "file": "assets/小赖字体_常规.woff2",
+      "bytes": 11832380,
+      "sha256": "b01b7373b008c76f7ec6d7b19468d11f54e2ec40bc0df5713e79bb3d6a952303",
+      "id": "embedded-material-194"
+    },
+    {
+      "file": "assets/有爱圆体 CN Extended Bold.ttf",
+      "bytes": 18646316,
+      "sha256": "4ae1815537a24b81f6cde419e631854929c852ee0b49dcb1037faaac1c19e7ac",
+      "id": "embedded-material-195"
+    },
+    {
+      "file": "assets/手机抠图_U2Netp.onnx",
+      "bytes": 4574861,
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "id": "embedded-material-196"
+    },
+    {
+      "file": "assets/抠图运行_ORT.mjs",
+      "bytes": 48259,
+      "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265",
+      "id": "embedded-material-197"
+    },
+    {
+      "file": "assets/抠图运行_WASM.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8",
+      "id": "embedded-material-198"
+    },
+    {
+      "file": "assets/抠图运行_WASM.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4",
+      "id": "embedded-material-199"
+    }
+  ]
+}

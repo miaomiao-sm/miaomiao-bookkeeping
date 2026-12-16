@@ -1,0 +1,22 @@
+{
+  "package": "onnxruntime-web@1.22.0",
+  "source": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.22.0.tgz",
+  "license": "MIT; copyright notice retained in official bundle header",
+  "files": [
+    {
+      "file": "抠图运行_ORT.mjs",
+      "bytes": 48259,
+      "sha256": "6ef726f355b791129f7ddf3f62e7877a16b9b777abe87004b8ab306e6b9cf265"
+    },
+    {
+      "file": "抠图运行_WASM.mjs",
+      "bytes": 20856,
+      "sha256": "30dd851d9c00622940500f71ddd2ff8820c5cb65270816080175b958705385a8"
+    },
+    {
+      "file": "抠图运行_WASM.wasm",
+      "bytes": 11210254,
+      "sha256": "71aef04959c5c1b6de461b6538e2058e306610034a85aad2742d0c7fd4533fe4"
+    }
+  ]
+}

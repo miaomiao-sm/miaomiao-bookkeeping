@@ -1,0 +1,2 @@
+import fs from 'node:fs/promises';
+await Promise.all([['WidgetSans.ttf','https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf'],['WidgetSans_OFL.txt','https://raw.githubusercontent.com/google/fonts/main/ofl/notosanssc/OFL.txt']].map(async([name,url])=>{const r=await fetch(url,{signal:AbortSignal.timeout(90000)});if(!r.ok)throw Error(name+': '+r.status);const data=new Uint8Array(await r.arrayBuffer());await fs.writeFile(new URL('./assets/'+name,import.meta.url),data);console.log(name,data.length);}));
