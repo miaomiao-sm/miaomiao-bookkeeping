@@ -15,7 +15,7 @@ import {makeSticker,drawSticker} from './贴纸处理.mjs';
 import {reference,dockIcons,desktopBackground,desktopChrome} from './苹果桌面.js';
 import {foods,fromQuantity,quantityDisplay,iconCount} from './换算规则.mjs';
 import {APPROVAL_WIDTH,APPROVAL_HEIGHT,approvalAssetSources,setupApprovalTool,validateApprovalDraft} from './饮食审批.mjs';
-import {loadWidgetFonts,setWidgetFont,widgetFontId,widgetFontIds,widgetFontLabel,widgetFontStack} from './字体设置.mjs';
+import {ensureWidgetFont,loadWidgetFonts,setWidgetFont,widgetFontId,widgetFontIds,widgetFontLabel,widgetFontStack} from './字体设置.mjs';
 const $=s=>document.querySelector(s), canvas=$('#phone'), ctx=canvas.getContext('2d');
 const standaloneCatchMode=document.body.dataset.standaloneCatch==='true';
 const clockField=$('#clock').closest('label'),clockHome=document.createComment('clock-home');clockField.before(clockHome);
@@ -1339,7 +1339,8 @@ async function applyDraftState(value){
  for(const key of ['receipt','replay','catch','approval'])timelineDesktop[key]=[...(value.timelineDesktop[key]||[key==='approval'||key==='catch',false,false])];
  for(const id of draftControlIds){const el=$('#'+id);if(el.type==='checkbox')el.checked=value.controls[id]??draftControlDefaults[id];else el.value=value.controls[id]??(id==='catch-date'?$('#receipt-date').value:draftControlDefaults[id]);el.setCustomValidity?.('');}
  if(standaloneCatchMode)$('#replay-time-scope').value='single';
- setWidgetFont($('#material-font').value||'xiaolai');
+ const restoredFont=setWidgetFont($('#material-font').value||'xiaolai');
+ void ensureWidgetFont(restoredFont).then(loaded=>{if(loaded&&widgetFontId()===restoredFont)render();});
  syncReceiptHeightScale();syncTimeStyleControl();
  // 旧版只有日期与好友合并开关，系统栏实际始终绘制；按旧可见效果迁移。
  if(value.controls['catch-show-friends']===undefined){$('#catch-show-friends').checked=value.controls['catch-show-header']??true;timelineDesktop.catch[0]=true;if(category==='catch')$('#show-statusbar').checked=true;}
@@ -1358,7 +1359,7 @@ const receiptToday=new Date();
 $('#receipt-date').value=receiptToday.getFullYear()+'-'+String(receiptToday.getMonth()+1).padStart(2,'0')+'-'+String(receiptToday.getDate()).padStart(2,'0');
 $('#catch-date').value=$('#receipt-date').value;
 for(let side=0;side<2;side++){const select=$('#catch-role-'+side);select.replaceChildren(...catchRoles.map(role=>new Option(role,role)));select.value=side?'房子':'钱袋';select.addEventListener('change',()=>{stopFallPreview();syncTimeStyleControl();videoModes?.refreshCategory();updateSaveState();ensureCatchImages();});}
-$('#material-font').replaceChildren(...widgetFontIds.map(id=>new Option(widgetFontLabel(id),id)));$('#material-font').value=widgetFontId();$('#material-font').addEventListener('change',event=>{setWidgetFont(event.target.value);stopFallPreview();updateSaveState();render();status('素材字体已切换为'+widgetFontLabel(event.target.value)+'。');});
+$('#material-font').replaceChildren(...widgetFontIds.map(id=>new Option(widgetFontLabel(id),id)));$('#material-font').value=widgetFontId();$('#material-font').addEventListener('change',async event=>{const fontId=setWidgetFont(event.target.value);stopFallPreview();updateSaveState();render();status('正在加载'+widgetFontLabel(fontId)+'…');const loaded=await ensureWidgetFont(fontId);if(widgetFontId()!==fontId)return;render();status(loaded?'素材字体已切换为'+widgetFontLabel(fontId)+'。':widgetFontLabel(fontId)+'暂时加载失败，当前已自动使用系统字体，可稍后重新切换再试。');});
 $('#catch-growth-box-style').addEventListener('change',()=>{stopFallPreview();syncTimeStyleControl();updateSaveState();render();});
 for(const id of ['catch-growth-left-color','catch-growth-right-color'])$('#'+id).addEventListener('input',()=>{stopFallPreview();updateSaveState();render();});
 $('#catch-summary-style').addEventListener('change',()=>{stopFallPreview();syncTimeStyleControl();updateSaveState();render();});
