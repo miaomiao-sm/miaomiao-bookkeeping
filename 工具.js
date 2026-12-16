@@ -335,10 +335,19 @@ function syncImageSyncControls(){
  const enabled=$('#image-sync-enabled'),source=$('#image-sync-source');
  enabled.checked=imageSync.enabled;source.value=imageSync.source;
 }
-function loadImage(src){
+function loadImage(src,requestSrc=src){
  if(images.has(src))return Promise.resolve(images.get(src));
  if(imageLoads.has(src))return imageLoads.get(src);
- const promise=new Promise((resolve,reject)=>{const i=new Image();i.decoding='async';i.onload=()=>{images.set(src,i);resolve(i)};i.onerror=()=>reject(Error('图片加载失败'));i.src=src;}).finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
+ const promise=new Promise((resolve,reject)=>{
+  const i=new Image();i.decoding='async';let settled=false;
+  const finish=(error=null)=>{
+   if(settled)return;settled=true;clearTimeout(timeout);i.onload=i.onerror=null;
+   if(error){i.src='data:,';reject(error);return;}
+   images.set(src,i);resolve(i);
+  };
+  const timeout=setTimeout(()=>finish(Error('图片加载超时')),30000);
+  i.onload=()=>finish();i.onerror=()=>finish(Error('图片加载失败'));i.src=requestSrc;
+ }).finally(()=>imageLoads.delete(src));imageLoads.set(src,promise);return promise;
 }
 async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
  const queue=[...new Set(sources.filter(Boolean))];let cursor=0;
@@ -346,7 +355,13 @@ async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
   while(cursor<queue.length){
    const src=queue[cursor++];let lastError=null;
    for(let attempt=0;attempt<=retries;attempt++){
-    try{await loadImage(src);lastError=null;break;}
+    try{
+     let requestSrc=src;
+     if(attempt&&/^(?:https?:)?\/\//.test(new URL(src,document.baseURI).href)&&!src.startsWith('blob:')&&!src.startsWith('data:')){
+      const retryURL=new URL(src,document.baseURI);retryURL.searchParams.set('_retry',String(attempt));requestSrc=retryURL.href;
+     }
+     await loadImage(src,requestSrc);lastError=null;break;
+    }
     catch(error){
      lastError=error;
      if(attempt<retries)await new Promise(resolve=>setTimeout(resolve,250*2**attempt));

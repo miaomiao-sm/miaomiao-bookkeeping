@@ -19,7 +19,7 @@ for(const file of files){
 }
 const unpack=code=>code.replace(/^import\s+.*?;\s*$/gm,'').replace(/^export\s+/gm,'');
 let main=unpack(await read('工具.js'));
-main=main.replace('i.src=src;','i.src=embeddedAssets[src]||src;');
+main=main.replace('i.src=requestSrc;','i.src=embeddedAssets[src]||requestSrc;');
 main=main.replace('return images.get(src)?.src||src;','return images.get(src)?.src||embeddedAssets[src]||src;');
 main=main.replace('imageSrc:src=>images.get(src)?.src||src','imageSrc:src=>images.get(src)?.src||embeddedAssets[src]||src');
 main=main.replace('src="${d.avatar}"','src="${embeddedAssets[d.avatar]||d.avatar}"').replace('src="${f.img}"','src="${embeddedAssets[f.img]||f.img}"');
