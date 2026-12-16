@@ -19,7 +19,10 @@ import {ensureWidgetFont,loadWidgetFonts,setWidgetFont,widgetFontId,widgetFontId
 import {setupExternalVideo} from './离线资源.mjs';
 setupExternalVideo([{src:'assets/视频编码_H264MP4.js',ready:()=>typeof globalThis.HME?.createH264MP4Encoder==='function'},{src:'assets/视频封装_Mediabunny.js',ready:()=>Boolean(globalThis.Mediabunny)}]);
 const $=s=>document.querySelector(s), canvas=$('#phone'), ctx=canvas.getContext('2d');
-const staticAssetURL=src=>globalThis.staticAssetBase&&typeof src==='string'&&!/^(?:blob:|data:|https?:)/.test(src)?new URL(src,globalThis.staticAssetBase).href:src;
+const staticAssetURL=(src,attempt=0)=>{
+ const bases=globalThis.staticAssetBases?.length?globalThis.staticAssetBases:[globalThis.staticAssetBase].filter(Boolean);
+ return bases.length&&typeof src==='string'&&!/^(?:blob:|data:|https?:)/.test(src)?new URL(src,bases[attempt%bases.length]).href:src;
+};
 const brandmark=$('.brandmark');if(brandmark)brandmark.src=staticAssetURL(brandmark.getAttribute('src'));
 const standaloneCatchMode=document.body.dataset.standaloneCatch==='true';
 const clockField=$('#clock').closest('label'),clockHome=document.createComment('clock-home');clockField.before(clockHome);
@@ -369,7 +372,7 @@ async function loadImagesStable(sources,{concurrency=5,retries=3}={}){
    const src=queue[cursor++];let lastError=null;
    for(let attempt=0;attempt<=retries;attempt++){
     try{
-     let requestSrc=staticAssetURL(src);
+     let requestSrc=staticAssetURL(src,attempt);
      if(attempt&&/^(?:https?:)?\/\//.test(new URL(src,document.baseURI).href)&&!src.startsWith('blob:')&&!src.startsWith('data:')){
       const retryURL=new URL(requestSrc,document.baseURI);retryURL.searchParams.set('_retry',String(attempt));requestSrc=retryURL.href;
      }

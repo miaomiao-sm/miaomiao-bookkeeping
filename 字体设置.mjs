@@ -22,7 +22,7 @@ export function ensureWidgetFont(id=activeWidgetFont){
    try{
     let source=`url("${fontAssetURL(option.file)}")`;
     if(typeof embeddedAssets==='undefined'&&globalThis.staticAssetBase){
-     const url=new URL(option.file,globalThis.staticAssetBase);if(attempt)url.searchParams.set('_retry',String(attempt));
+     const bases=globalThis.staticAssetBases?.length?globalThis.staticAssetBases:[globalThis.staticAssetBase],url=new URL(option.file,bases[attempt%bases.length]);if(attempt)url.searchParams.set('_retry',String(attempt));
      const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
      try{
       const response=await fetch(url,{signal:controller.signal});

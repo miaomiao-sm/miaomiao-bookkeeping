@@ -93,7 +93,7 @@ export function setupEmbeddedVideo(descriptors){
 function externalVideoScript(entry,attempt){
  return new Promise((resolve,reject)=>{
   if(entry.ready()){resolve();return;}
-  const script=document.createElement('script'),url=new URL(entry.src,globalThis.staticAssetBase||document.baseURI);
+  const bases=globalThis.staticAssetBases?.length?globalThis.staticAssetBases:[globalThis.staticAssetBase||document.baseURI],script=document.createElement('script'),url=new URL(entry.src,bases[attempt%bases.length]);
   if(attempt)url.searchParams.set('retry',String(attempt));
   script.type='text/javascript';script.async=false;script.src=url.href;
   let settled=false;
