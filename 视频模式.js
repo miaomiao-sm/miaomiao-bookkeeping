@@ -1,4 +1,4 @@
-import {createCatchPlan} from './双人接食.mjs';
+import {createCatchPlan,bookkeepingStageOptions,bookkeepingAssetStage} from './双人接食.mjs';
 import {createReceiptPlan} from './小票打印.mjs';
 import {createFallPlan} from './掉落动画.mjs';
 import {createSequence} from './分段动画.mjs';
@@ -7,22 +7,21 @@ import {createMealReplay} from './双人回放.mjs';
 
 export function setupVideoModes(api){
  const $=api.$,esc=api.escape;let nextId=0,nextSlotId=0,cache=null,configRevision=0,initializedStages=false,initializedEvents=false,initializedCatchSlots=false,activeEvent=null;
- const bookkeepingStages={
-  钱袋:['鼓鼓钱袋','开始变瘦','只剩一半','快见底了','空空钱袋','彻底花光'],
-  房子:['豪华别墅','城市大平层','普通楼房','破旧小区','毛坯房','桥洞居住'],
-  出行:['百万豪车','宝马','五菱宏光','两轮电动车','自行车','步行']
- };
  const assetStage=value=>Math.max(0,Math.min(5,Number.isFinite(Number(value))?Math.round(Number(value)):0));
+ const hintSize=value=>Math.max(10,Math.min(28,Number.isFinite(Number(value))?Math.round(Number(value)):16));
  const config={initial:['0','0'],stages:[],events:[],catchSlots:[]},pending=new Map();
  const mode=()=>api.isCatch()?'catch':api.isReceipt()?'receipt':api.isReplay()?'replay':$('#animation-mode').value;
  const usesMeals=()=>['linked','replay','receipt','catch'].includes(mode());
  const chronologicalCatch=()=>mode()==='catch'&&(api.catchOrder?.()||'paired')==='chronological';
  const chronologicalPig=()=>chronologicalCatch()&&(api.catchStyle?.()||'stall')==='pig-growth';
- const pigMood=value=>['none','question','sweat','both','swear','dizzy'].includes(value)?value:'none';
+ const pigMood=value=>['none','question','sweat','both','bubble','swear','dizzy'].includes(value)?value:'none';
  const newEvent=(side,time,example)=>{const f=example||api.meals[side].foods[0];return {id:++nextId,side:String(side),time,name:f.name,kcal:String(f.kcal),img:f.img,preset:f.preset,custom:Boolean(f.custom)};};
- const newCatchSide=(side,time,example,eat=false)=>({...newEvent(side,time,example),eat,pigMood:'none',assetStage:0,stageLabel:''});
+ const newCatchSide=(side,time,example,eat=false)=>({...newEvent(side,time,example),eat,pigMood:'none',hintText:'又花钱啦',hintSize:16,assetStage:0,stageLabel:''});
  const newCatchSlot=(time='12:00')=>({id:++nextSlotId,time,sides:[newCatchSide(0,time,null,false),newCatchSide(1,time,null,false)]});
- const catchSlotEvents=()=>config.catchSlots.flatMap(slot=>slot.sides.map((row,side)=>({...row,pigMood:pigMood(row.pigMood),assetStage:assetStage(row.assetStage),stageLabel:String(row.stageLabel||'').trim(),side:String(side),time:slot.time,skip:!row.eat,slotId:slot.id})));
+ const catchSlotEvents=()=>config.catchSlots.flatMap(slot=>slot.sides.map((row,side)=>{
+  const role=api.catchRole?.(side)||'钱袋';
+  return {...row,pigMood:pigMood(row.pigMood),hintText:String(row.hintText||'').trim().slice(0,40),hintSize:hintSize(row.hintSize),assetStage:bookkeepingAssetStage(role,row.assetStage),stageLabel:String(row.stageLabel||'').trim(),side:String(side),time:slot.time,skip:!row.eat,slotId:slot.id};
+ }));
  const currentEvents=(includeSkipped=false)=>{
   const rows=chronologicalCatch()?catchSlotEvents():config.events;
   return includeSkipped?rows:rows.filter(row=>!row.skip);
@@ -47,7 +46,7 @@ export function setupVideoModes(api){
    let slot=config.catchSlots.find(item=>item.time===source.time&&!item.sides[Number(source.side)].eat);
    if(!slot){slot=newCatchSlot(source.time);config.catchSlots.push(slot);}
    const side=Number(source.side),target=slot.sides[side],id=target.id;
-     slot.sides[side]={...structuredClone(source),id,side:String(side),time:slot.time,eat:true,pigMood:'none',assetStage:assetStage(source.assetStage),stageLabel:String(source.stageLabel||'')};
+     slot.sides[side]={...structuredClone(source),id,side:String(side),time:slot.time,eat:true,pigMood:'none',hintText:'又花钱啦',hintSize:16,assetStage:assetStage(source.assetStage),stageLabel:String(source.stageLabel||'')};
   }
  }
  function syncMealTimeHints(){
@@ -96,8 +95,9 @@ export function setupVideoModes(api){
  const numeric=(label,value,field,index)=>`<label>${label}<input type="number" min="0" step="any" required value="${esc(value)}" data-sequence-field="${field}" data-record="${index}"></label>`;
   const catchMealEditorHTML=(row,side,slotIndex)=>{
     const person=side?'好友':'本人',eat=row.eat;
-    const role=api.catchRole?.(side)||'钱袋',stages=bookkeepingStages[role]||bookkeepingStages.钱袋,stateOptions=stages.map((label,index)=>`<option value="${index}" ${assetStage(row.assetStage)===index?'selected':''}>${esc(label)}</option>`).join('');
-    return `<section class="catch-time-side ${eat?'is-eating':'is-empty'}" data-sequence-id="${row.id}" data-image-job="event:${row.id}"><div class="catch-time-side-top"><strong>${person}</strong><label>这个时间点<select data-sequence-field="eat" data-record="${row.id}"><option value="yes" ${eat?'selected':''}>有消费</option><option value="no" ${eat?'':'selected'}>无消费</option></select></label></div><label class="catch-asset-stage">本时间点吐出后，${esc(role)}变成<select data-sequence-field="assetStage" data-record="${row.id}">${stateOptions}</select></label><label class="catch-asset-stage-label">这个时间点的状态文案<input type="text" maxlength="20" value="${esc(row.stageLabel||'')}" placeholder="留空自动显示所选状态" data-sequence-field="stageLabel" data-record="${row.id}"></label>${eat?`<div class="foodhead"><img src="${esc(api.imageSrc(row.img))}" alt="时间点${slotIndex+1}${person}消费物品"><label>消费物品名称<input required value="${esc(row.name)}" data-sequence-field="name" data-record="${row.id}"></label></div>${numeric('本次金额（元）',row.kcal,'kcal',row.id)}<div class="uploadline"><label class="upload">照片自动抠图<input type="file" accept="image/*" data-event-upload="cutout" data-record="${row.id}"></label><label class="upload">照片不抠图<input type="file" accept="image/*" data-event-upload="original" data-record="${row.id}"></label></div>`:'<div class="catch-empty-meal">这一侧本时间点没有消费；时间点结束后仍会切换到上面选择的搭子状态与文案。</div>'}</section>`;
+    const role=api.catchRole?.(side)||'钱袋',stages=bookkeepingStageOptions(role),selectedStage=bookkeepingAssetStage(role,row.assetStage),stateOptions=stages.map((label,index)=>`<option value="${index}" ${selectedStage===index?'selected':''}>${esc(label)}</option>`).join('');
+    const mood=pigMood(row.pigMood),moodOptions=[['none','不显示'],['question','问号'],['sweat','流汗'],['both','流汗 + 问号'],['bubble','对话框']].map(([value,label])=>`<option value="${value}" ${mood===value?'selected':''}>${label}</option>`).join('');
+    return `<section class="catch-time-side ${eat?'is-eating':'is-empty'}" data-sequence-id="${row.id}" data-image-job="event:${row.id}"><div class="catch-time-side-top"><strong>${person}</strong><label>这个时间点<select data-sequence-field="eat" data-record="${row.id}"><option value="yes" ${eat?'selected':''}>有消费</option><option value="no" ${eat?'':'selected'}>无消费</option></select></label></div><label class="catch-asset-stage">本时间点吐出后，${esc(role)}变成<select data-sequence-field="assetStage" data-record="${row.id}">${stateOptions}</select></label><label class="catch-asset-stage-label">这个时间点的状态文案<input type="text" maxlength="20" value="${esc(row.stageLabel||'')}" placeholder="留空自动显示所选状态" data-sequence-field="stageLabel" data-record="${row.id}"></label><div class="catch-pig-mood"><label>记账搭子提示<select data-sequence-field="pigMood" data-record="${row.id}">${moodOptions}</select></label><div class="catch-bubble-settings" ${mood==='bubble'?'':'hidden'}><label>对话框文字<input type="text" maxlength="40" value="${esc(row.hintText||'又花钱啦')}" data-sequence-field="hintText" data-record="${row.id}"></label><label>对话框字号 <output>${hintSize(row.hintSize)} px</output><input type="range" min="10" max="28" step="1" value="${hintSize(row.hintSize)}" data-sequence-field="hintSize" data-record="${row.id}"></label><p class="smallhint">文字固定使用与消费物品名称一致的加粗字重。</p></div></div>${eat?`<div class="foodhead"><img src="${esc(api.imageSrc(row.img))}" alt="时间点${slotIndex+1}${person}消费物品"><label>消费物品名称<input required value="${esc(row.name)}" data-sequence-field="name" data-record="${row.id}"></label></div>${numeric('本次金额（元）',row.kcal,'kcal',row.id)}<div class="uploadline"><label class="upload">照片自动抠图<input type="file" accept="image/*" data-event-upload="cutout" data-record="${row.id}"></label><label class="upload">照片不抠图<input type="file" accept="image/*" data-event-upload="original" data-record="${row.id}"></label></div>`:'<div class="catch-empty-meal">这一侧本时间点没有消费；时间点结束后仍会切换到上面选择的搭子状态、文案与提示。</div>'}</section>`;
   };
   const catchTimelineHTML=()=>`<p class="smallhint">每个时间点同时设置双方是否消费，以及物品吐出后搭子要切换到的状态。物品按真实时间和同一时间的真实顺序从底部搭子吐出并向上排列；状态默认都是第一阶段。</p><div class="sequence-list catch-time-list">${config.catchSlots.map((slot,i)=>`<section class="sequence-row catch-timepoint" data-catch-slot="${slot.id}"><div class="sequence-top"><strong>时间点 ${i+1}</strong><div class="sequence-row-actions"><button type="button" class="mini" data-preview-slot="${slot.id}">预览时间点</button><button type="button" class="mini" data-remove-slot="${slot.id}">移除</button></div></div><label class="catch-time-input">消费时间<input type="time" required value="${esc(slot.time)}" data-catch-slot-time="${slot.id}"></label><p class="event-time-error" data-catch-slot-time-error="${slot.id}" role="status" hidden></p><div class="catch-time-sides">${slot.sides.map((row,side)=>catchMealEditorHTML(row,side,i)).join('')}</div><button type="button" class="insert-event" data-insert-slot="${slot.id}" aria-label="在时间点${i+1}后添加时间点">＋ 在此后添加时间点</button></section>`).join('')}</div><button type="button" id="add-catch-slot">＋ 添加时间点</button>`;
  function renderEditor(){
@@ -123,8 +123,12 @@ export function setupVideoModes(api){
   const field=el.dataset.sequenceField;if(!field)return;
   if(field==='initial')config.initial[Number(el.dataset.record)]=el.value;
   else if(field.startsWith('increment-'))config.stages.find(r=>r.id===Number(el.dataset.record)).increments[Number(field.at(-1))]=el.value;
-  else {const row=findEvent(el.dataset.record);if(row)row[field]=field==='eat'?el.value==='yes':field==='assetStage'?assetStage(el.value):el.value;}
+  else {const row=findEvent(el.dataset.record);if(row)row[field]=field==='eat'?el.value==='yes':field==='assetStage'?assetStage(el.value):field==='hintSize'?hintSize(el.value):field==='pigMood'?pigMood(el.value):el.value;}
   changed();
+  if(field==='pigMood'){
+   const settings=el.closest('.catch-pig-mood')?.querySelector('.catch-bubble-settings');if(settings)settings.hidden=pigMood(el.value)!=='bubble';
+  }
+  if(field==='hintSize'){const output=el.closest('label')?.querySelector('output');if(output)output.textContent=hintSize(el.value)+' px';}
   if(field==='eat'){api.stop();renderEditor();}
  });
  $('#sequence-fields').addEventListener('click',e=>{
@@ -199,7 +203,7 @@ export function setupVideoModes(api){
  function captureDraft(){return structuredClone({config,nextId,nextSlotId,initializedStages,initializedEvents,initializedCatchSlots,activeEvent});}
  function restoreDraft(value){
   config.initial=[...value.config.initial];config.stages=structuredClone(value.config.stages);config.events=structuredClone(value.config.events);config.catchSlots=structuredClone(value.config.catchSlots||[]);
-  config.catchSlots.forEach(slot=>slot.sides.forEach(row=>{row.pigMood=pigMood(row.pigMood);row.assetStage=assetStage(row.assetStage);row.stageLabel=String(row.stageLabel||'').slice(0,20);}));
+  config.catchSlots.forEach(slot=>slot.sides.forEach((row,side)=>{row.pigMood=pigMood(row.pigMood);row.hintText=String(row.hintText||'又花钱啦').slice(0,40);row.hintSize=hintSize(row.hintSize);row.assetStage=bookkeepingAssetStage(api.catchRole?.(side)||'钱袋',row.assetStage);row.stageLabel=String(row.stageLabel||'').slice(0,20);}));
   nextId=value.nextId;nextSlotId=value.nextSlotId??Math.max(0,...config.catchSlots.map(row=>row.id||0));initializedStages=value.initializedStages;initializedEvents=value.initializedEvents;initializedCatchSlots=value.initializedCatchSlots??Boolean(config.catchSlots.length);activeEvent=value.activeEvent;
   pending.clear();invalidate();renderEditor();
  }

@@ -4,14 +4,22 @@ import {widgetFontStack} from './字体设置.mjs';
 
 export const catchPigRole='成长猪';
 export const catchCustomRole='自定义上传';
-export const catchRoles=['钱袋','房子','出行'];
 export const catchAsset=name=>'assets/双人接食/'+name;
-const bookkeepingRolePrefix={钱袋:'money',房子:'home',出行:'travel'};
-const bookkeepingStageNames={
- 钱袋:['鼓鼓钱袋','开始变瘦','只剩一半','快见底了','空空钱袋','彻底花光'],
- 房子:['豪华别墅','城市大平层','普通楼房','破旧小区','毛坯房','桥洞居住'],
- 出行:['百万豪车','宝马','五菱宏光','两轮电动车','自行车','步行']
+const bookkeepingRoles={
+ 钱袋:{prefix:'money',stages:['鼓鼓钱袋','开始变瘦','只剩一半','快见底了','空空钱袋','彻底花光']},
+ 房子:{prefix:'home',stages:['豪华别墅','城市大平层','普通楼房','破旧小区','毛坯房','桥洞居住']},
+ 出行:{prefix:'travel',stages:['百万豪车','宝马','五菱宏光','两轮电动车','自行车','步行']},
+ 橘猫:{prefix:'orange-cat',stages:['皇冠富足','咖啡消费','努力打工','口袋空空','只剩空碗'],transparent:true},
+ 银虎斑:{prefix:'silver-tabby',stages:['王座富足','开心购物','优惠券生活','菜篮生活','钱包空空'],transparent:true},
+ 灰白猫:{prefix:'gray-white-cat',stages:['富足','消费中','持续支出','余额见底'],transparent:true},
+ 三花猫:{prefix:'calico-cat',stages:['富足','消费中','持续支出','余额见底'],transparent:true}
 };
+export const catchRoles=Object.keys(bookkeepingRoles);
+export const bookkeepingStageOptions=role=>[...(bookkeepingRoles[role]?.stages||bookkeepingRoles.钱袋.stages)];
+export function bookkeepingAssetStage(role,value){
+ const max=Math.max(0,bookkeepingStageOptions(role).length-1);
+ return Math.max(0,Math.min(max,Number.isFinite(Number(value))?Math.round(Number(value)):0));
+}
 const bookkeepingCrops={
  'money-1':[.08,0,.84,1],'money-2':[.04,0,.91,1],'money-3':[.1,0,.78,1],
  'money-4':[.15,0,.73,1],'money-5':[.18,0,.72,1],'money-6':[.18,0,.64,1],
@@ -20,15 +28,20 @@ const bookkeepingCrops={
  'travel-1':[.05,0,.9,1],'travel-2':[.05,0,.9,1],'travel-3':[.05,0,.9,1],
  'travel-4':[.08,0,.84,1],'travel-5':[.08,0,.84,1],'travel-6':[.08,0,.84,1]
 };
-const bookkeepingAsset=(role,stage)=>`assets/记账搭子/${bookkeepingRolePrefix[role]||'money'}-${Math.max(1,Math.min(6,stage))}.png`;
-export function catchRoleAssets(roles){return [...new Set(roles.flatMap(role=>Array.from({length:6},(_,index)=>bookkeepingAsset(role,index+1))))];}
-const pigMoods=new Set(['none','question','sweat','both','swear','dizzy']);
+const bookkeepingAsset=(role,stage)=>{
+ const config=bookkeepingRoles[role]||bookkeepingRoles.钱袋,index=Math.max(1,Math.min(config.stages.length,Number(stage)||1));
+ return `assets/记账搭子/${config.prefix}-${index}.png`;
+};
+export function catchRoleAssets(roles){return [...new Set(roles.flatMap(role=>bookkeepingStageOptions(role).map((_,index)=>bookkeepingAsset(role,index+1))))];}
+const pigMoods=new Set(['none','question','sweat','both','bubble','swear','dizzy']);
 const normalizePigMood=value=>pigMoods.has(value)?value:'none';
 const normalizeAssetStage=value=>Math.max(0,Math.min(5,Number.isFinite(Number(value))?Math.round(Number(value)):0));
+const normalizeHintText=value=>String(value||'').trim().slice(0,40);
+const normalizeHintSize=value=>Math.max(10,Math.min(28,Number.isFinite(Number(value))?Math.round(Number(value)):16));
 export function createCatchPlan(events,{allowEmpty=false,orderMode='paired'}={}){
  if(!events.length){
   if(!allowEmpty)throw Error('请至少添加一条餐次');
-  const empty={totals:[0,0],counts:[0,0],clock:null,pigMoods:['none','none'],assetStages:[0,0],stageLabels:['','']};
+  const empty={totals:[0,0],counts:[0,0],clock:null,pigMoods:['none','none'],hintTexts:['',''],hintSizes:[16,16],assetStages:[0,0],stageLabels:['','']};
   return {steps:[],laneSteps:[[],[]],laneMeals:[[],[]],groups:[],rounds:[],initial:empty,final:empty,duration:0,orderMode};
  }
  if(!['paired','chronological'].includes(orderMode))throw Error('请选择有效的视频接食顺序');
@@ -42,8 +55,8 @@ export function createCatchPlan(events,{allowEmpty=false,orderMode='paired'}={})
    if(!/^([01]\d|2[0-3]):[0-5]\d$/.test(row.time??''))throw Error(`第${index+1}个时间点请填写有效时间`);
    if(![0,1,'0','1'].includes(row.side))throw Error('请选择进餐人');
    const clockMinute=Number(row.time.slice(0,2))*60+Number(row.time.slice(3));
-     record={side:Number(row.side),time:row.time,minute:clockMinute,dayOffset:0,meal:null,skip:true,pigMood:normalizePigMood(row.pigMood),assetStage:normalizeAssetStage(row.assetStage),stageLabel:String(row.stageLabel||'').trim()};
-    }else record={...readMealEvent(row,index,-1),pigMood:normalizePigMood(row.pigMood),assetStage:normalizeAssetStage(row.assetStage),stageLabel:String(row.stageLabel||'').trim()};
+     record={side:Number(row.side),time:row.time,minute:clockMinute,dayOffset:0,meal:null,skip:true,pigMood:normalizePigMood(row.pigMood),hintText:normalizeHintText(row.hintText),hintSize:normalizeHintSize(row.hintSize),assetStage:normalizeAssetStage(row.assetStage),stageLabel:String(row.stageLabel||'').trim()};
+    }else record={...readMealEvent(row,index,-1),pigMood:normalizePigMood(row.pigMood),hintText:normalizeHintText(row.hintText),hintSize:normalizeHintSize(row.hintSize),assetStage:normalizeAssetStage(row.assetStage),stageLabel:String(row.stageLabel||'').trim()};
   const clockMinute=record.minute;
   // 同一天内允许按人物分组填写；只有明显跨过午夜时才进入次日。
   if(previousClock!==null&&previousClock-clockMinute>720)dayOffset++;
@@ -57,15 +70,15 @@ export function createCatchPlan(events,{allowEmpty=false,orderMode='paired'}={})
   while(index<records.length){
    const first=index,minute=records[index].minute;
    while(index<records.length&&records[index].minute===minute)index++;
-    const start=cursor,groupIndex=chronologicalGroups.length,sidePositions=[0,0],recordIndexes=[],moods=['none','none'],assetStages=[null,null],stageLabels=[null,null];
+    const start=cursor,groupIndex=chronologicalGroups.length,sidePositions=[0,0],recordIndexes=[],moods=['none','none'],hintTexts=['',''],hintSizes=[16,16],assetStages=[null,null],stageLabels=[null,null];
    for(let recordIndex=first;recordIndex<index;recordIndex++){
-      const item=records[recordIndex];moods[item.side]=normalizePigMood(item.pigMood);assetStages[item.side]=normalizeAssetStage(item.assetStage);stageLabels[item.side]=String(item.stageLabel||'').trim();if(item.skip)continue;
+      const item=records[recordIndex];moods[item.side]=normalizePigMood(item.pigMood);hintTexts[item.side]=normalizeHintText(item.hintText);hintSizes[item.side]=normalizeHintSize(item.hintSize);assetStages[item.side]=normalizeAssetStage(item.assetStage);stageLabels[item.side]=String(item.stageLabel||'').trim();if(item.skip)continue;
     const side=item.side,groupPosition=sidePositions[side]++;
     recordIndexes.push(recordIndex);
     chronologicalTiming[recordIndex]={start:start+groupPosition*1.25,groupIndex,groupPosition};
    }
    const roundCount=Math.max(1,...sidePositions),end=start+roundCount*1.25;
-     chronologicalGroups.push({index:groupIndex,start,end,minute,time:records[first].time,recordIndexes,sideCounts:sidePositions,roundCount,moods,assetStages,stageLabels});
+     chronologicalGroups.push({index:groupIndex,start,end,minute,time:records[first].time,recordIndexes,sideCounts:sidePositions,roundCount,moods,hintTexts,hintSizes,assetStages,stageLabels});
    cursor=end;
   }
  }
@@ -98,10 +111,12 @@ export function createCatchPlan(events,{allowEmpty=false,orderMode='paired'}={})
    return {index,start:.6+index*1.65,end:.6+(index+1)*1.65,before,after:[...roundTotals],beforeCounts,afterCounts:[...roundCounts],members};
   });
  const finalPigMoods=groups.reduce((result,group)=>group.moods?.map(normalizePigMood)||result,['none','none']);
+ const finalHintTexts=groups.reduce((result,group)=>group.hintTexts?.map(normalizeHintText)||result,['','']);
+ const finalHintSizes=groups.reduce((result,group)=>group.hintSizes?.map(normalizeHintSize)||result,[16,16]);
  const finalAssetStages=groups.reduce((result,group)=>result.map((value,side)=>group.assetStages?.[side]===null||group.assetStages?.[side]===undefined?value:normalizeAssetStage(group.assetStages[side])),[0,0]);
  const finalStageLabels=groups.reduce((result,group)=>result.map((value,side)=>group.stageLabels?.[side]===null||group.stageLabels?.[side]===undefined?value:String(group.stageLabels[side]||'').trim()),['','']);
- const final={totals:[...totals],counts:[...counts],clock:records.at(-1).time,pigMoods:finalPigMoods,assetStages:finalAssetStages,stageLabels:finalStageLabels};
- return {steps,laneSteps,laneMeals,groups,rounds,initial:{totals:[0,0],counts:[0,0],clock:records[0].time,pigMoods:['none','none'],assetStages:[0,0],stageLabels:['','']},final,duration:rounds.at(-1).end+1.4,orderMode};
+ const final={totals:[...totals],counts:[...counts],clock:records.at(-1).time,pigMoods:finalPigMoods,hintTexts:finalHintTexts,hintSizes:finalHintSizes,assetStages:finalAssetStages,stageLabels:finalStageLabels};
+ return {steps,laneSteps,laneMeals,groups,rounds,initial:{totals:[0,0],counts:[0,0],clock:records[0].time,pigMoods:['none','none'],hintTexts:['',''],hintSizes:[16,16],assetStages:[0,0],stageLabels:['','']},final,duration:rounds.at(-1).end+1.4,orderMode};
 }
 export function sampleCatch(plan,time){
  let round=null;for(const candidate of plan.rounds){if(candidate.start>time)break;round=candidate;}
@@ -130,12 +145,14 @@ export function sampleCatch(plan,time){
  const activeRound=round&&time<round.end?round:null;
  const waitingRounds=plan.orderMode==='chronological'?plan.rounds.filter(candidate=>candidate.start>time).map(candidate=>candidate.members.map(step=>step?.meal||null)):[];
  const queueElapsed=activeRound?time-activeRound.start:0,queueShiftRaw=Math.max(0,Math.min(1,(queueElapsed-1)/.25)),queueShift=queueShiftRaw*queueShiftRaw*(3-2*queueShiftRaw);
- const currentPigMoods=['none','none'],pigMoodPops=[1,1],assetStages=[0,0],assetStageTransitions=[null,null],stageLabels=['',''];
+ const currentPigMoods=['none','none'],pigMoodPops=[1,1],hintTexts=['',''],hintSizes=[16,16],assetStages=[0,0],assetStageTransitions=[null,null],stageLabels=['',''];
  if(plan.orderMode==='chronological')for(const group of plan.groups){
   if(time<group.start)break;
   for(let side=0;side<2;side++){
    const next=normalizePigMood(group.moods?.[side]),changed=next!==currentPigMoods[side];
    currentPigMoods[side]=next;
+   hintTexts[side]=normalizeHintText(group.hintTexts?.[side]);
+   hintSizes[side]=normalizeHintSize(group.hintSizes?.[side]);
    if(changed&&next!=='none'){
     const raw=Math.max(0,Math.min(1,(time-group.start)/.34));
     pigMoodPops[side]=raw===1?1:1+(2.70158*(raw-1)**3+1.70158*(raw-1)**2);
@@ -152,7 +169,7 @@ export function sampleCatch(plan,time){
    stageLabels[side]=String(group.stageLabels?.[side]||'').trim();
   }
  }
- return {time,totals,counts,mealCountProgress,finalTotals:[...plan.final.totals],finalCounts:[...plan.final.counts],pigMoods:currentPigMoods,pigMoodPops,assetStages,assetStageTransitions,stageLabels,clock:latestStep?.time||currentGroup?.time||plan.initial.clock,laneMeals:plan.laneMeals,waitingRounds,queueCount:plan.rounds.length,queueOccupied:activeRound?1:0,queueShift,lanes,entries,entry:entries.find(Boolean)||null,calorieRolls,calorieRoll:calorieRolls.find(Boolean)||null,laneClocks,ratio,orderMode:plan.orderMode};
+ return {time,totals,counts,mealCountProgress,finalTotals:[...plan.final.totals],finalCounts:[...plan.final.counts],pigMoods:currentPigMoods,pigMoodPops,hintTexts,hintSizes,assetStages,assetStageTransitions,stageLabels,clock:latestStep?.time||currentGroup?.time||plan.initial.clock,laneMeals:plan.laneMeals,waitingRounds,queueCount:plan.rounds.length,queueOccupied:activeRound?1:0,queueShift,lanes,entries,entry:entries.find(Boolean)||null,calorieRolls,calorieRoll:calorieRolls.find(Boolean)||null,laneClocks,ratio,orderMode:plan.orderMode};
 }
 export function catchShare(totals){const sum=totals[0]+totals[1];return sum?Math.max(.2,Math.min(.8,totals[0]/sum)):.5;}
 export function catchLongGeometry(plan,roles=['奶牛猫','手提袋'],getImage=()=>null,rowSpacing=132,customRoles=[]){
@@ -451,6 +468,8 @@ export function catchReplyAnchor(meal,side,slot,imageBounds,opacity=1){
 const bookkeepingTransparentCache=new Map();
 function bookkeepingTransparentImage(src,ui){
  const image=ui.getImage?.(src);if(!image)return null;
+ const role=Object.values(bookkeepingRoles).find(item=>src.includes('/'+item.prefix+'-'));
+ if(role?.transparent)return image;
  const cached=bookkeepingTransparentCache.get(src);if(cached)return cached;
  const width=image.naturalWidth||image.width||1,height=image.naturalHeight||image.height||1,layer=document.createElement('canvas');
  layer.width=width;layer.height=height;
@@ -476,8 +495,8 @@ function bookkeepingTransparentImage(src,ui){
  bookkeepingTransparentCache.set(src,layer);return layer;
 }
 function bookkeepingStage(role,index=0){
- index=normalizeAssetStage(index);
- return {progress:index/5,index,label:(bookkeepingStageNames[role]||bookkeepingStageNames.钱袋)[index]};
+ const stages=bookkeepingStageOptions(role);index=bookkeepingAssetStage(role,index);
+ return {progress:stages.length>1?index/(stages.length-1):0,index,label:stages[index]};
 }
 function drawBookkeepingAsset(c,ui,role,stage,x,bottom,width,{scale=1,alpha=1,offsetY=0}={}){
  const src=bookkeepingAsset(role,stage.index+1),image=bookkeepingTransparentImage(src,ui);if(!image)return null;
@@ -489,12 +508,48 @@ function drawBookkeepingAsset(c,ui,role,stage,x,bottom,width,{scale=1,alpha=1,of
  c.save();c.globalAlpha=alpha;c.drawImage(image,sx,sy,sw,sh,x-w/2,y,w,h);c.restore();return {x:x-w/2,y,width:w,height:h,cx:x,cy:y+h/2};
 }
 function drawBookkeepingAssetState(c,ui,role,index,transition,x,bottom,width){
+ index=bookkeepingAssetStage(role,index);
+ if(transition)transition={...transition,from:bookkeepingAssetStage(role,transition.from),to:bookkeepingAssetStage(role,transition.to)};
  if(!transition||transition.from===transition.to)return drawBookkeepingAsset(c,ui,role,bookkeepingStage(role,index),x,bottom,width);
  const p=Math.max(0,Math.min(1,transition.progress)),lift=Math.sin(p*Math.PI)*7;
  const oldBox=drawBookkeepingAsset(c,ui,role,bookkeepingStage(role,transition.from),x,bottom,width,{scale:1-.13*p,alpha:1-p,offsetY:lift});
  const pop=p<.7?.82+Math.sin(p/.7*Math.PI)*.22:1+(1-p)*.04;
  const newBox=drawBookkeepingAsset(c,ui,role,bookkeepingStage(role,transition.to),x,bottom,width,{scale:pop,alpha:p,offsetY:-lift*.35});
  return p<.45?oldBox:newBox;
+}
+function wrapBookkeepingHint(c,text,maxWidth,maxLines=3){
+ const chars=[...String(text||'')],lines=[];let line='';
+ for(const char of chars){
+  const next=line+char;
+  if(line&&c.measureText(next).width>maxWidth){lines.push(line);line=char;if(lines.length===maxLines-1)break;}
+  else line=next;
+ }
+ const used=lines.join('').length;
+ if(line&&lines.length<maxLines)lines.push(line);
+ if(used+line.length<chars.length&&lines.length){
+  let last=lines.at(-1);
+  while(last&&c.measureText(last+'…').width>maxWidth)last=last.slice(0,-1);
+  lines[lines.length-1]=(last||'')+'…';
+ }
+ return lines.length?lines:['又花钱啦'];
+}
+function drawBookkeepingHint(c,box,mood='none',pop=1,text='',fontSize=16,laneLeft=0,laneRight=360,bodyTop=105){
+ if(!box||mood==='none')return;
+ if(mood!=='bubble'){drawPigMood(c,{...box,y:box.y+Math.min(14,box.height*.1)},mood,pop);return;}
+ const scale=Math.max(.05,pop||1),size=Math.max(10,Math.min(28,Number(fontSize)||16)),maxWidth=Math.max(62,Math.min(132,laneRight-laneLeft-18));
+ c.save();c.font=`800 ${size}px ${widgetFontStack()}`;
+ const lines=wrapBookkeepingHint(c,text||'又花钱啦',maxWidth-24,3),lineHeight=size*1.25;
+ const textWidth=Math.max(...lines.map(line=>c.measureText(line).width)),width=Math.max(72,Math.min(maxWidth,textWidth+24)),height=Math.max(46,lines.length*lineHeight+20);
+ const preferredX=box.side?box.x+box.width*.18-width:box.x+box.width*.82;
+ const x=Math.max(laneLeft+7,Math.min(laneRight-width-7,preferredX)),y=Math.max(bodyTop+8,box.y-height-18),tailX=Math.max(x+18,Math.min(x+width-18,box.cx));
+ c.translate(x+width/2,y+height/2);c.scale(scale,scale);c.translate(-x-width/2,-y-height/2);
+ c.shadowColor='rgba(48,43,49,.2)';c.shadowBlur=7;c.shadowOffsetY=3;
+ const fill=c.createRadialGradient(x+width*.44,y+height*.34,4,x+width*.52,y+height*.5,width*.65);fill.addColorStop(0,'#ffffff');fill.addColorStop(1,'#f4f4f4');
+ c.fillStyle=fill;c.strokeStyle='#4b474b';c.lineWidth=1.4;c.beginPath();c.roundRect(x,y,width,height,Math.min(24,height/2));c.fill();c.stroke();
+ c.shadowColor='transparent';c.beginPath();c.moveTo(tailX-11,y+height-3);c.quadraticCurveTo(tailX-4,y+height+13,tailX-17,y+height+19);c.quadraticCurveTo(tailX+2,y+height+15,tailX+8,y+height-2);c.closePath();c.fill();c.stroke();
+ c.fillStyle='#252225';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${size}px ${widgetFontStack()}`;
+ lines.forEach((line,index)=>c.fillText(line,x+width/2,y+height/2+(index-(lines.length-1)/2)*lineHeight));
+ c.restore();
 }
 function drawMoneyBurst(c,box,progress){
  if(!box)return;
@@ -594,7 +649,7 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
 
  const roleBoxes=[],columns=[{rows:[]},{rows:[]}];
  for(let side=0;side<2;side++){
-   const [left,right]=laneEdges[side],role=settings.roles[side]||'钱袋',stageIndex=normalizeAssetStage(scene.assetStages?.[side]??0),transition=long?null:scene.assetStageTransitions?.[side],stage=bookkeepingStage(role,transition?.to??stageIndex),entry=scene.entries?.[side]??(scene.entry?.side===side?scene.entry:null);
+   const [left,right]=laneEdges[side],role=settings.roles[side]||'钱袋',stageIndex=bookkeepingAssetStage(role,scene.assetStages?.[side]??0),rawTransition=long?null:scene.assetStageTransitions?.[side],transition=rawTransition?{...rawTransition,from:bookkeepingAssetStage(role,rawTransition.from),to:bookkeepingAssetStage(role,rawTransition.to)}:null,stage=bookkeepingStage(role,transition?.to??stageIndex),entry=scene.entries?.[side]??(scene.entry?.side===side?scene.entry:null);
    const center=(left+right)/2,assetWidth=Math.max(48,Math.min(122,right-left-28)),showStageLabel=settings.stageLabelVisible!==false,assetBottom=showStageLabel?430:462;
     const changing=Boolean(transition&&transition.from!==transition.to),shakeProgress=changing?Math.max(0,Math.min(1,transition.progress)):0,shakeEnvelope=Math.sin(shakeProgress*Math.PI);
    const shakeX=Math.sin(shakeProgress*Math.PI*10)*(side?-1:1)*4.2*shakeEnvelope;
@@ -609,6 +664,7 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
   }
   drawBookkeepingStack(c,ui,scene,side,left,right,assetBox,long?null:entry);
   if(role==='钱袋'&&entry&&!long)drawMoneyBurst(c,assetBox,Math.max(0,entry.progress+(entry.consumeProgress||0)));
+   drawBookkeepingHint(c,assetBox,scene.pigMoods?.[side]||'none',scene.pigMoodPops?.[side]??1,scene.hintTexts?.[side]||'',scene.hintSizes?.[side]??16,left,right,bodyTop);
   if(!entry&&!scene.counts?.[side])ui.fitText(c,'等待第一笔消费',center,210,Math.max(48,right-left-18),10,'#9a9498','center');
   c.restore();
  }

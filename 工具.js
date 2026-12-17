@@ -738,7 +738,7 @@ function paintCatch(surface,plan,long,time=null){
  if(pixels>32760)throw Error('长图超出当前浏览器单张画布的尺寸，请减少本次餐次后重试；视频仍可导出');
  if(surface.width!==1206||surface.height!==pixels){surface.width=1206;surface.height=pixels;}
  const c=surface.getContext('2d');c.save();
- const scene=long?{...plan.final,finalTotals:[...plan.final.totals],finalCounts:[...plan.final.counts],assetStages:[...(plan.final.assetStages||[0,0])],assetStageTransitions:[null,null],stageLabels:[...(plan.final.stageLabels||['',''])],laneMeals:plan.laneMeals,laneClocks:plan.laneSteps.map(rows=>rows.at(-1)?.time||'--:--'),orderMode:plan.orderMode,entry:null}:sampleCatch(plan,time??0);
+ const scene=long?{...plan.final,finalTotals:[...plan.final.totals],finalCounts:[...plan.final.counts],pigMoods:[...(plan.final.pigMoods||['none','none'])],pigMoodPops:[1,1],hintTexts:[...(plan.final.hintTexts||['',''])],hintSizes:[...(plan.final.hintSizes||[16,16])],assetStages:[...(plan.final.assetStages||[0,0])],assetStageTransitions:[null,null],stageLabels:[...(plan.final.stageLabels||['',''])],laneMeals:plan.laneMeals,laneClocks:plan.laneSteps.map(rows=>rows.at(-1)?.time||'--:--'),orderMode:plan.orderMode,entry:null}:sampleCatch(plan,time??0);
  let geometry;
  if(growth){
   c.setTransform(3,0,0,3,0,0);c.clearRect(0,0,402,874);
@@ -1370,7 +1370,7 @@ if(value.controls['replay-time-person']!==undefined&&!['0','1'].includes(value.c
   for(const slot of v.config.catchSlots){
    if(!slot||!Number.isSafeInteger(slot.id)||slot.id<1||slotIds.has(slot.id)||typeof slot.time!=='string'||!Array.isArray(slot.sides)||slot.sides.length!==2)fail();slotIds.add(slot.id);
    for(const [side,row] of slot.sides.entries()){
-     if(!row||!Number.isSafeInteger(row.id)||row.id<1||row.id>v.nextId||ids.has(row.id)||row.side!==String(side)||typeof row.time!=='string'||typeof row.name!=='string'||typeof row.kcal!=='string'||typeof row.eat!=='boolean'||(row.pigMood!==undefined&&!['none','question','sweat','both','swear','dizzy'].includes(row.pigMood))||(row.assetStage!==undefined&&(!Number.isSafeInteger(row.assetStage)||row.assetStage<0||row.assetStage>5))||(row.stageLabel!==undefined&&(typeof row.stageLabel!=='string'||row.stageLabel.length>20))||(row.redFace!==undefined&&typeof row.redFace!=='boolean')||!image(row.img))fail();ids.add(row.id);
+     if(!row||!Number.isSafeInteger(row.id)||row.id<1||row.id>v.nextId||ids.has(row.id)||row.side!==String(side)||typeof row.time!=='string'||typeof row.name!=='string'||typeof row.kcal!=='string'||typeof row.eat!=='boolean'||(row.pigMood!==undefined&&!['none','question','sweat','both','bubble','swear','dizzy'].includes(row.pigMood))||(row.hintText!==undefined&&(typeof row.hintText!=='string'||row.hintText.length>40))||(row.hintSize!==undefined&&(!Number.isInteger(row.hintSize)||row.hintSize<10||row.hintSize>28))||(row.assetStage!==undefined&&(!Number.isSafeInteger(row.assetStage)||row.assetStage<0||row.assetStage>5))||(row.stageLabel!==undefined&&(typeof row.stageLabel!=='string'||row.stageLabel.length>20))||(row.redFace!==undefined&&typeof row.redFace!=='boolean')||!image(row.img))fail();ids.add(row.id);
    }
   }
   if(v.nextSlotId!==undefined&&(!Number.isSafeInteger(v.nextSlotId)||v.nextSlotId<0||[...slotIds].some(id=>id>v.nextSlotId)))fail();

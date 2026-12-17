@@ -1227,5 +1227,113 @@
     "key": "travel6",
     "file": "记账搭子/travel-6.png",
     "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "orangeCat1",
+    "file": "记账搭子/orange-cat-1.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "orangeCat2",
+    "file": "记账搭子/orange-cat-2.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "orangeCat3",
+    "file": "记账搭子/orange-cat-3.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "orangeCat4",
+    "file": "记账搭子/orange-cat-4.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "orangeCat5",
+    "file": "记账搭子/orange-cat-5.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "silverTabby1",
+    "file": "记账搭子/silver-tabby-1.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "silverTabby2",
+    "file": "记账搭子/silver-tabby-2.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "silverTabby3",
+    "file": "记账搭子/silver-tabby-3.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "silverTabby4",
+    "file": "记账搭子/silver-tabby-4.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "silverTabby5",
+    "file": "记账搭子/silver-tabby-5.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "grayWhiteCat1",
+    "file": "记账搭子/gray-white-cat-1.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "grayWhiteCat2",
+    "file": "记账搭子/gray-white-cat-2.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "grayWhiteCat3",
+    "file": "记账搭子/gray-white-cat-3.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "grayWhiteCat4",
+    "file": "记账搭子/gray-white-cat-4.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "calicoCat1",
+    "file": "记账搭子/calico-cat-1.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "calicoCat2",
+    "file": "记账搭子/calico-cat-2.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "calicoCat3",
+    "file": "记账搭子/calico-cat-3.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-用户新增-20261217",
+    "key": "calicoCat4",
+    "file": "记账搭子/calico-cat-4.png",
+    "preload": false
   }
 ]
