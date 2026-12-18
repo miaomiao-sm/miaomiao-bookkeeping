@@ -1335,5 +1335,23 @@
     "key": "calicoCat4",
     "file": "记账搭子/calico-cat-4.png",
     "preload": false
+  },
+  {
+    "node": "记账搭子-立体气泡-20261218",
+    "key": "bubble3d1",
+    "file": "记账搭子/bubble-3d-1.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-立体气泡-20261218",
+    "key": "bubble3d2",
+    "file": "记账搭子/bubble-3d-2.png",
+    "preload": false
+  },
+  {
+    "node": "记账搭子-立体气泡-20261218",
+    "key": "bubble3d3",
+    "file": "记账搭子/bubble-3d-3.png",
+    "preload": false
   }
 ]

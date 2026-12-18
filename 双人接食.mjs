@@ -5,6 +5,7 @@ import {widgetFontStack} from './字体设置.mjs';
 export const catchPigRole='成长猪';
 export const catchCustomRole='自定义上传';
 export const catchAsset=name=>'assets/双人接食/'+name;
+export const bookkeepingBubbleAssets=['assets/记账搭子/bubble-3d-1.png','assets/记账搭子/bubble-3d-2.png','assets/记账搭子/bubble-3d-3.png'];
 const bookkeepingRoles={
  钱袋:{prefix:'money',stages:['鼓鼓钱袋','开始变瘦','只剩一半','快见底了','空空钱袋','彻底花光']},
  房子:{prefix:'home',stages:['豪华别墅','城市大平层','普通楼房','破旧小区','毛坯房','桥洞居住']},
@@ -533,13 +534,28 @@ function wrapBookkeepingHint(c,text,maxWidth,maxLines=3){
  }
  return lines.length?lines:['又花钱啦'];
 }
-function drawBookkeepingHint(c,box,mood='none',pop=1,text='',fontSize=16,laneLeft=0,laneRight=360,bodyTop=105){
+function drawBookkeepingHint(c,box,mood='none',pop=1,text='',fontSize=16,laneLeft=0,laneRight=360,bodyTop=105,bubbleStyle='1',ui=null){
  if(!box||mood==='none')return;
  if(mood!=='bubble'){drawPigMood(c,{...box,y:box.y+Math.min(14,box.height*.1)},mood,pop);return;}
  const scale=Math.max(.05,pop||1),size=Math.max(10,Math.min(28,Number(fontSize)||16)),maxWidth=Math.max(62,Math.min(132,laneRight-laneLeft-18));
  c.save();c.font=`800 ${size}px ${widgetFontStack()}`;
  const lines=wrapBookkeepingHint(c,text||'又花钱啦',maxWidth-22,3),lineHeight=size*1.16;
  const textWidth=Math.max(...lines.map(line=>c.measureText(line).width)),width=Math.max(64,Math.min(maxWidth,textWidth+22)),height=Math.max(34,lines.length*lineHeight+14);
+ const styleIndex=Math.max(0,Math.min(2,Math.round(Number(bubbleStyle)||1)-1)),bubbleImage=ui?.getImage?.(bookkeepingBubbleAssets[styleIndex]);
+ if(bubbleImage){
+  const bubbleWidth=Math.max(86,Math.min(maxWidth,textWidth+30)),bubbleHeight=Math.max(58,Math.min(96,bubbleWidth*.67+(lines.length-1)*8),lines.length*lineHeight+28);
+  const preferredX=box.side?box.x+box.width*.18-bubbleWidth:box.x+box.width*.82;
+  const x=Math.max(laneLeft+5,Math.min(laneRight-bubbleWidth-5,preferredX)),y=Math.max(bodyTop+5,box.y-bubbleHeight+5),tailOnLeft=box.cx<x+bubbleWidth/2;
+  c.translate(x+bubbleWidth/2,y+bubbleHeight/2);c.scale(scale,scale);c.translate(-x-bubbleWidth/2,-y-bubbleHeight/2);
+  c.save();
+  if(tailOnLeft)c.drawImage(bubbleImage,x,y,bubbleWidth,bubbleHeight);
+  else{c.translate(x+bubbleWidth,y);c.scale(-1,1);c.drawImage(bubbleImage,0,0,bubbleWidth,bubbleHeight);}
+  c.restore();
+  c.fillStyle='#171717';c.textAlign='center';c.textBaseline='middle';c.font=`800 ${size}px ${widgetFontStack()}`;
+  const textY=y+bubbleHeight*.43;
+  lines.forEach((line,index)=>c.fillText(line,x+bubbleWidth/2,textY+(index-(lines.length-1)/2)*lineHeight));
+  c.restore();return;
+ }
  const preferredX=box.side?box.x+box.width*.18-width:box.x+box.width*.82;
  const x=Math.max(laneLeft+7,Math.min(laneRight-width-7,preferredX)),y=Math.max(bodyTop+8,box.y-height-18);
  const tailOnLeft=box.cx<x+width/2,tailX=tailOnLeft?x+width*.31:x+width*.69,tailDirection=tailOnLeft?-1:1;
@@ -686,7 +702,7 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
   }
   drawBookkeepingStack(c,ui,scene,side,left,right,assetBox,long?null:entry);
   if(role==='钱袋'&&entry&&!long)drawMoneyBurst(c,assetBox,Math.max(0,entry.progress+(entry.consumeProgress||0)));
-   drawBookkeepingHint(c,assetBox,scene.pigMoods?.[side]||'none',scene.pigMoodPops?.[side]??1,scene.hintTexts?.[side]||'',scene.hintSizes?.[side]??16,left,right,bodyTop);
+   drawBookkeepingHint(c,assetBox,scene.pigMoods?.[side]||'none',scene.pigMoodPops?.[side]??1,scene.hintTexts?.[side]||'',scene.hintSizes?.[side]??16,left,right,bodyTop,settings.bubbleStyle||'1',ui);
   if(!entry&&!scene.counts?.[side])ui.fitText(c,'等待第一笔消费',center,210,Math.max(48,right-left-18),10,'#9a9498','center');
   c.restore();
  }
