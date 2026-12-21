@@ -29,6 +29,10 @@ const bookkeepingCrops={
  'travel-1':[.05,0,.9,1],'travel-2':[.05,0,.9,1],'travel-3':[.05,0,.9,1],
  'travel-4':[.08,0,.84,1],'travel-5':[.08,0,.84,1],'travel-6':[.08,0,.84,1]
 };
+const bookkeepingBottomCrops={
+ 'gray-white-cat-1':.86,'gray-white-cat-2':.869,'gray-white-cat-3':.851,'gray-white-cat-4':.814,
+ 'calico-cat-1':.862,'calico-cat-2':.863,'calico-cat-3':.849,'calico-cat-4':.826
+};
 const bookkeepingAsset=(role,stage)=>{
  const config=bookkeepingRoles[role]||bookkeepingRoles.钱袋,index=Math.max(1,Math.min(config.stages.length,Number(stage)||1));
  return `assets/记账搭子/${config.prefix}-${index}.png`;
@@ -502,9 +506,10 @@ function bookkeepingStage(role,index=0){
 function drawBookkeepingAsset(c,ui,role,stage,x,bottom,width,{scale=1,alpha=1,offsetY=0}={}){
  const src=bookkeepingAsset(role,stage.index+1),image=bookkeepingTransparentImage(src,ui);if(!image)return null;
  const sourceWidth=image.width||1,sourceHeight=image.height||1,bounds=image.bookkeepingBounds;
+ const assetKey=src.split('/').at(-1)?.replace(/\.png$/i,''),bottomCrop=bookkeepingBottomCrops[assetKey]||1,croppedSourceHeight=Math.max(1,Math.floor(sourceHeight*bottomCrop));
  const padding=bounds?Math.max(2,Math.round(Math.max(bounds.width,bounds.height)*.018)):0;
  const sx=bounds?Math.max(0,bounds.x-padding):0,sy=bounds?Math.max(0,bounds.y-padding):0;
- const sw=bounds?Math.min(sourceWidth-sx,bounds.width+padding*2):sourceWidth,sh=bounds?Math.min(sourceHeight-sy,bounds.height+padding*2):sourceHeight;
+ const sw=bounds?Math.min(sourceWidth-sx,bounds.width+padding*2):sourceWidth,sh=bounds?Math.min(croppedSourceHeight-sy,bounds.height+padding*2):croppedSourceHeight;
  const ratio=sh/sw,moneyScale=role==='钱袋'?1-stage.progress*.38:1,w=width*moneyScale*scale,h=w*ratio,y=bottom-h+offsetY;
  c.save();c.globalAlpha=alpha;c.drawImage(image,sx,sy,sw,sh,x-w/2,y,w,h);c.restore();return {x:x-w/2,y,width:w,height:h,cx:x,cy:y+h/2};
 }
