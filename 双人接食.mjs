@@ -43,6 +43,10 @@ const normalizePigMood=value=>pigMoods.has(value)?value:'none';
 const normalizeAssetStage=value=>Math.max(0,Math.min(5,Number.isFinite(Number(value))?Math.round(Number(value)):0));
 const normalizeHintText=value=>String(value||'').trim().slice(0,40);
 const normalizeHintSize=value=>Math.max(10,Math.min(28,Number.isFinite(Number(value))?Math.round(Number(value)):16));
+const formatMoney=value=>{
+ const amount=Number(value);
+ return Number.isFinite(amount)?amount.toLocaleString('zh-CN',{useGrouping:false,minimumFractionDigits:0,maximumFractionDigits:2}):'0';
+};
 export function createCatchPlan(events,{allowEmpty=false,orderMode='paired'}={}){
  if(!events.length){
   if(!allowEmpty)throw Error('请至少添加一条餐次');
@@ -626,7 +630,7 @@ function drawBookkeepingMeal(c,ui,meal,cx,cy,maxWidth,{scale=1,alpha=1,rotation=
  ui.food(c,meal,-imageSize/2,top,imageSize,imageSize);c.restore();
  const nameY=top+imageSize+labelGap,amountY=nameY+nameSize+lineGap;
  ui.fitText(c,meal.name||'消费',0,nameY,width,nameSize,'#252225','center',true);
- ui.fitText(c,'-¥'+Math.round(Number(meal.kcal)||0),0,amountY,width,amountSize,'#e65f54','center',true);
+ ui.fitText(c,'-¥'+formatMoney(meal.kcal),0,amountY,width,amountSize,'#e65f54','center',true);
  c.restore();
  return {x:cx-width/2,y:cy-height/2,width,height};
 }
@@ -675,13 +679,13 @@ function drawPigGrowthCatchScene(c,scene,people,settings,ui,{height=874*360/402,
  const accent=settings.kcalColor||'#f26b16';
  ui.avatar(c,people[0].avatar,20,18,48);ui.avatar(c,people[1].avatar,292,18,48);
  ui.fitText(c,people[0].name,78,16,88,14,'#171717','left',true);ui.fitText(c,people[1].name,282,16,88,14,'#171717','right',true);
- ui.fitText(c,`¥${Math.round(scene.totals[0]||0)}`,78,37,96,24,accent,'left',true);ui.fitText(c,`¥${Math.round(scene.totals[1]||0)}`,282,37,96,24,accent,'right',true);
+ ui.fitText(c,`¥${formatMoney(scene.totals[0])}`,78,37,96,24,accent,'left',true);ui.fitText(c,`¥${formatMoney(scene.totals[1])}`,282,37,96,24,accent,'right',true);
  ui.fitText(c,'VS',180,30,44,24,settings.vsColor||'#f26b16','center',true);
  for(let side=0;side<2;side++){
    const goal=Math.max(0,Number(people[side]?.goal)||0),total=Math.max(0,Number(scene.totals?.[side])||0),trackX=side?190:78,trackWidth=92,align=side?'right':'left',labelX=side?282:78;
   const percent=goal>0?Math.round(total/goal*100):0;
   const overBudget=goal>0&&total>goal,budgetColor=overBudget?'#e60012':(side?'#f2bd32':'#55bde8');
-   ui.fitText(c,`预算 ¥${Math.round(goal)} · ${percent}%`,labelX,65,trackWidth,10.5,overBudget?'#d60000':'#5f656a',align,true);
+   ui.fitText(c,`预算 ¥${formatMoney(goal)} · ${percent}%`,labelX,65,trackWidth,10.5,overBudget?'#d60000':'#5f656a',align,true);
    ui.round(c,trackX,81,trackWidth,7,3.5,overBudget?'rgba(230,0,18,.18)':'rgba(122,135,143,.18)');
   const progress=goal>0?Math.min(1,total/goal):0;
    if(progress>0)ui.round(c,side?trackX+trackWidth-trackWidth*progress:trackX,81,trackWidth*progress,7,Math.min(3.5,trackWidth*progress/2),budgetColor);
